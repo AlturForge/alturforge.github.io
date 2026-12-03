@@ -9,14 +9,15 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #f7f3ec; color: #2b2b2b; line-height: 1.65; }
   header {
+    --taille-portrait: clamp(240px, 34vw, 315px);
     position: relative; isolation: isolate; overflow: hidden; text-align: center;
     padding: 0 1rem 1.35rem; color: #482e28;
     background: radial-gradient(ellipse at 50% 32%, #fff9ec, #f3e9d7 68%, #e9dbc6);
     border-bottom: 1px solid #c4ae90;
   }
   .portrait-auteur {
-    position: absolute; z-index: -1; top: -.6rem; left: 50%; transform: translateX(-50%);
-    width: clamp(240px, 34vw, 315px); height: auto; opacity: .82;
+    position: absolute; z-index: -1; top: -.85rem; left: 50%; transform: translateX(-50%);
+    width: var(--taille-portrait); height: auto; opacity: .82;
     filter: grayscale(1) contrast(1.38) brightness(.84) sepia(.18); mix-blend-mode: multiply;
     mask-image: radial-gradient(ellipse at 50% 42%, black 38%, rgba(0,0,0,.94) 51%, transparent 75%);
     pointer-events: none;
@@ -29,7 +30,7 @@
   header nav:last-child a { display: inline-block; padding: .2rem .16rem; }
   .couvertures {
     display: flex; justify-content: center; align-items: end; isolation: isolate;
-    padding-top: clamp(98px, 13vw, 148px); margin: 0 auto 2rem;
+    padding-top: calc(var(--taille-portrait) * .8); margin: 0 auto 2rem;
     --cover-width: clamp(42px, 11vw, 104px);
   }
   .couvertures a {
