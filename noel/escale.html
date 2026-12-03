@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Première escale · Le Jardin des croyances</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102922;color:#fbf3dc;font:1.1rem/1.55 system-ui}main{max-width:48rem;margin:auto;padding:1.5rem 1rem 4rem}h1,h2{font-family:Georgia,serif;font-weight:normal}video,textarea{width:100%}video{display:block;background:#091912;border-radius:.6rem}button,textarea{font:inherit;border-radius:.5rem;padding:.65rem}button{background:#edcc8c;color:#142d24;border:none;cursor:pointer;margin:.6rem 0}button:disabled{opacity:.55}textarea{display:block;margin:.4rem 0;background:#fffaf0}a{color:#edcc8c}.tour{padding:.7rem 1rem;border-left:3px solid #adcdac;background:#19372c;white-space:pre-wrap}.joueur{border-color:#edcc8c}#etat{color:#edcc8c;min-height:1.55em}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid white;outline-offset:3px}
+</style></head><body><main>
+<a href="jardin-des-croyances.html">← Le Jardin des croyances</a>
+<h1>Première escale</h1>
+<video id="film" controls playsinline preload="metadata" poster="jardin-des-croyances.svg" src="traversee.mp4"></video>
+<button id="passer">Passer le film et rencontrer l’Oracle</button>
+<section id="escale" hidden><h2 id="titre" tabindex="-1">L’Oracle</h2>
+<div id="dialogue" role="log" aria-live="polite"><p class="tour">Le Radeau vient de se poser. Quelle croyance aimerais-tu explorer aujourd’hui ?</p></div>
+<p id="info">Pour dialoguer, ton navigateur télécharge l’IA (environ 510 Mo au premier essai). Le Wi-Fi est conseillé. Tes réponses restent sur cet appareil.</p>
+<button id="charger">Charger l’Oracle sur cet appareil</button>
+<p id="etat" role="status"></p>
+<form id="form" hidden><label for="reponse">Ta réponse</label><textarea id="reponse" rows="3" maxlength="700" required></textarea><button id="envoyer">Répondre à l’Oracle</button></form>
+</section>
+<script type="module">
+const el=id=>document.getElementById(id);
+let worker, pending='', history=[];
+function arrive(){if(!el('escale').hidden)return;el('film').pause();el('passer').hidden=true;el('escale').hidden=false;el('titre').focus()}
+el('film').onended=arrive;el('passer').onclick=arrive;
+function line(who,msg){const p=document.createElement('p');p.className='tour'+(who==='Toi'?' joueur':'');p.textContent=who+' · '+msg;el('dialogue').append(p)}
+function failed(){worker?.terminate();worker=null;el('etat').textContent='Le navigateur n’a pas pu faire tourner l’Oracle. Vérifie le réseau et la mémoire disponible, puis réessaie.';el('charger').hidden=false;el('charger').disabled=false;el('form').hidden=true;el('envoyer').disabled=false}
+el('charger').onclick=()=>{el('charger').disabled=true;el('etat').textContent='Chargement de l’IA…';try{worker=new Worker('oracle-local.js',{type:'module'});worker.onerror=failed;
+worker.onmessage=({data})=>{if(data.type==='error')return failed();if(data.type==='status'){el('etat').textContent=data.text;return}
+if(data.type==='ready'){el('charger').hidden=true;el('info').hidden=true;el('etat').textContent='L’Oracle est prêt.';el('form').hidden=false;return}
+if(data.type==='reply'){history.push({role:'user',content:pending},{role:'assistant',content:data.text});line('Toi',pending);line('Oracle',data.text);el('reponse').value='';el('reponse').readOnly=false;el('envoyer').disabled=false;el('etat').textContent='';el('reponse').focus()}};el('reponse').readOnly=false;worker.postMessage({type:'load'})}catch{failed()}};
+el('form').onsubmit=e=>{e.preventDefault();pending=el('reponse').value.trim();if(!pending||el('envoyer').disabled)return;el('envoyer').disabled=true;el('reponse').readOnly=true;el('etat').textContent='L’Oracle réfléchit…';worker.postMessage({type:'reply',messages:[...history.slice(-6),{role:'user',content:pending}]})};
+</script></main></body></html>
