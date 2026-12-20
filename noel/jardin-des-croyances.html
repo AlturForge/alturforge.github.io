@@ -5,15 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Jardin des Créateurs · AlturLab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#253330;font:1.12rem/1.65 Georgia,serif}main{max-width:48rem;margin:auto;padding:2rem 1.25rem 4rem}img{display:block;width:100%;height:auto;margin:1.5rem 0}h1{line-height:1.15}a{color:#245b4c;text-underline-offset:.18em}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#253330;font:1.12rem/1.65 Georgia,serif}main{max-width:48rem;margin:auto;padding:2rem 1.25rem 4rem}img{display:block;width:100%;height:auto;margin:1.5rem 0}video{display:block;width:100%;height:auto;margin:1.5rem 0;background:#10201c}button{font:inherit;padding:.6rem 1.1rem;border:0;border-radius:.5rem;background:#245b4c;color:#fff;cursor:pointer}button:disabled{opacity:.6;cursor:wait}h1{line-height:1.15}a{color:#245b4c;text-underline-offset:.18em}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style></head>
 <body><main>
 <a href="./#jardin-des-croyances">← Retour aux livres</a>
 <h1>Le Jardin des Créateurs</h1>
 <p>Lire le README · <a href="https://github.com/AlturForge/arbre-des-croyances/blob/main/README.md">Français</a> · <a lang="en" href="https://github.com/AlturForge/arbre-des-croyances/blob/main/README.en.md">English</a> · <a lang="es" href="https://github.com/AlturForge/arbre-des-croyances/blob/main/README.es.md">Español</a></p>
-<img src="jardin-des-croyances.svg" alt="Voyage dans le Jardin des Créateurs, illustration d’ouverture du jeu" width="1040" height="585">
+<img src="jardin-createurs-titre.svg" alt="Le Jardin des Créateurs — le Radeau des Cimes, dirigeable à coque de bois, devant un paysage au coucher du soleil" width="1040" height="585">
 <p>Le Jardin des Créateurs vous propose un voyage pour réexaminer vos créations et vos croyances : pour les renforcer, les nettoyer, en prendre conscience. Au cours de ce voyage, vous pourrez aussi visiter les univers d’autres créateurs — des univers essentiellement graphiques, reflets d’une vision du monde et d’un monde intérieur. Vous aurez donc le choix : faire ce voyage en touriste, ou aller travailler, forger, vos propres croyances, vos propres créations.</p><p><em>Devenir le créateur de ses propres croyances. Forger son monde intérieur.</em></p>
-<section id="film"><h2>Le Jardin en vidéo</h2><p><a href="https://muse.ai/share/m/BeSNG2dG9erL">Découvrir le nouveau film de présentation du Jardin</a></p></section>
+<section id="film"><h2>Le Jardin en vidéo</h2><p>Le parcours complet du Jardin des Créateurs, d’une traite&nbsp;: l’accueil des deux savants, l’embarquement à bord du Radeau des Cimes, le voyage au-dessus des paysages et de la forêt symbolique, puis l’amarrage à l’arbre aux circuits et le choix des sphères. (5 min 04)</p><video id="parcours-video" controls preload="none" poster="jardin-createurs-titre.svg" aria-label="Le parcours complet du Jardin des Créateurs"></video><p><button id="parcours-bouton" type="button">Charger et regarder le film (34 Mo)</button> <span id="parcours-etat" role="status"></span></p><script>
+(function(){
+var bouton=document.getElementById('parcours-bouton'),etat=document.getElementById('parcours-etat'),video=document.getElementById('parcours-video'),TOTAL=46;
+bouton.addEventListener('click',function(){
+bouton.disabled=true;
+var morceaux=new Array(TOTAL),faits=0;
+function charger(i){return fetch('video/parcours-'+(i<10?'0':'')+i+'.b64').then(function(r){if(!r.ok){throw new Error('HTTP '+r.status);}return r.text();}).then(function(t){morceaux[i]=t;faits++;etat.textContent='Chargement du film… '+Math.round(faits/TOTAL*100)+' %';});}
+var lot=[];
+for(var i=0;i<TOTAL;i++){lot.push(charger(i));}
+Promise.all(lot).then(function(){
+etat.textContent='Assemblage du film…';
+var bin=atob(morceaux.join('')),octets=new Uint8Array(bin.length);
+for(var k=0;k<bin.length;k++){octets[k]=bin.charCodeAt(k);}
+video.src=URL.createObjectURL(new Blob([octets],{type:'video/mp4'}));
+etat.textContent='';bouton.style.display='none';
+if(video.play){video.play();}
+}).catch(function(e){etat.textContent='Le chargement a échoué. Vérifiez votre connexion, puis réessayez.';bouton.disabled=false;});
+});
+})();
+</script></section>
 <section id="jardins-invites"><h2 id="proposition-aux-createurs">Proposition aux créateurs d’univers : intégrer leur univers au Jardin des Créateurs</h2><h3>Le Jardin des Créateurs</h3><p><em>Devenir le créateur de ses propres croyances. Forger son monde intérieur.</em></p><p>Le Jardin s’ouvre aux univers d’autres créateurs. Leur découverte devient une source d’inspiration pour chacun dans la construction et la transformation de son propre monde intérieur.</p><p>Nous invitons les créateurs d’univers graphiques à imaginer avec nous des passerelles entre leurs mondes et le Jardin des Créateurs. Chaque univers pourra conserver son identité artistique et sa singularité.</p></section>
 <p>Le concept et les textes sont déjà bien avancés. Je cherche des partenaires techniques pour développer la forêt interactive et la séquence de questionnement avec l’entité du Jardin — un dialogue qui peut changer de profondeur : Akasha pour les croyances venues des temps anciens, la Noosphère pour les croyances qui ouvrent le futur, Gaïa pour les croyances au service de la vie et de la biosphère.</p>
 <p>Un projet de cette ampleur demande un plan de financement pour rémunérer l’équipe et couvrir durablement les frais d’hébergement et d’intelligence artificielle. La distribution envisagée est celle d’une application web installable, sans passer par les magasins d’applications.</p>
