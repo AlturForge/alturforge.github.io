@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le voyage ne s'arrête jamais — Deviens maintenant créateur · Le Jardin des Créateurs</title>
+<meta name="description" content="Le Portail des Créateurs du Jardin des Créateurs : propose ta propre porte — une scène, un jeu, un discours, un monde — et rends le voyage infini.">
+<style>
+  :root{
+    --nuit:#171009;
+    --bois:#241708;
+    --bois-clair:#3a2410;
+    --or:#d9a441;
+    --or-vif:#f2c66d;
+    --or-pale:#ffe9b0;
+    --creme:#f5e9d0;
+    --creme-doux:#d8c9a8;
+    --vert:#7fc97f;
+    --carte:rgba(46,29,12,.82);
+    --bord:rgba(217,164,65,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--creme);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #4a2d10 0%, transparent 60%),
+      radial-gradient(900px 500px at 85% 110%, #2c1c08 0%, transparent 55%),
+      linear-gradient(180deg,#1d1206 0%, var(--nuit) 45%, #120b04 100%);
+    line-height:1.65;
+    min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- Bandeau retour ---------- */
+  .retour-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:16px 0 4px;flex-wrap:wrap;
+  }
+  .retour{
+    display:inline-block;color:var(--or-vif);text-decoration:none;
+    border:1px solid var(--bord);border-radius:999px;padding:7px 16px;
+    font-size:.95rem;background:rgba(36,23,8,.6);transition:.2s;
+  }
+  .retour:hover{background:rgba(217,164,65,.16);color:var(--or-pale)}
+  .retour-bar .lieu{color:var(--creme-doux);font-style:italic;font-size:.92rem}
+
+  /* ---------- En-tête ---------- */
+  header{text-align:center;padding:38px 0 10px}
+  .portes-mini{
+    display:flex;justify-content:center;gap:14px;margin-bottom:22px;
+  }
+  .portes-mini span{
+    width:44px;height:64px;border:2px solid var(--bord);border-bottom:none;
+    border-radius:44px 44px 0 0;background:linear-gradient(180deg,rgba(217,164,65,.20),rgba(217,164,65,.03));
+    box-shadow:inset 0 0 14px rgba(217,164,65,.25);
+  }
+  .portes-mini span.nouvelle{
+    border-color:var(--or-vif);
+    background:linear-gradient(180deg,rgba(242,198,109,.38),rgba(242,198,109,.06));
+    box-shadow:0 0 18px rgba(242,198,109,.45),inset 0 0 14px rgba(242,198,109,.4);
+  }
+  h1{
+    font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.25;font-weight:normal;
+    color:var(--or-pale);
+    text-shadow:0 0 24px rgba(217,164,65,.35);
+  }
+  h1 .deviens{
+    display:block;margin-top:10px;
+    font-size:clamp(1.9rem,6vw,3.1rem);
+    color:var(--or-vif);font-style:italic;
+  }
+  .phrase-cle{
+    margin:26px auto 4px;max-width:640px;
+    font-size:clamp(1.08rem,3vw,1.3rem);font-style:italic;color:var(--creme);
+  }
+  .phrase-cle strong{color:var(--or-vif);font-weight:normal}
+  .signature{color:var(--creme-doux);font-size:.95rem;margin-top:8px}
+
+  /* ---------- Sections ---------- */
+  section{
+    background:var(--carte);
+    border:1px solid var(--bord);
+    border-radius:14px;
+    padding:28px 30px;
+    margin-top:26px;
+    box-shadow:0 8px 28px rgba(0,0,0,.45);
+  }
+  h2{
+    color:var(--or-vif);font-weight:normal;font-size:1.45rem;
+    margin-bottom:14px;
+  }
+  h2::before{content:"❧ ";color:var(--or);font-size:1.1rem}
+  p{margin-bottom:12px}
+  p:last-child{margin-bottom:0}
+  em{color:var(--or-pale)}
+  strong{color:var(--or-pale);font-weight:normal}
+
+  .idees{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:14px;margin-top:6px;
+  }
+  .idee{
+    border:1px solid var(--bord);border-radius:12px;padding:16px;
+    background:rgba(23,16,9,.55);text-align:center;
+  }
+  .idee .ico{font-size:1.7rem;display:block;margin-bottom:6px}
+  .idee h3{color:var(--or-pale);font-weight:normal;font-size:1.08rem;margin-bottom:4px}
+  .idee p{font-size:.93rem;color:var(--creme-doux);margin:0}
+
+  /* ---------- Les trois voies ---------- */
+  .voie{
+    border:1px solid var(--bord);border-radius:12px;
+    padding:20px 22px;margin-top:16px;background:rgba(23,16,9,.55);
+  }
+  .voie h3{color:var(--or-pale);font-weight:normal;font-size:1.2rem;margin-bottom:8px}
+  .voie h3 .badge{
+    display:inline-block;vertical-align:middle;margin-right:8px;
+    background:linear-gradient(180deg,var(--or-vif),var(--or));color:#241708;
+    border-radius:999px;padding:2px 12px;font-size:.82rem;font-style:normal;
+  }
+  .voie ul,.controle ul,.cadre ul{margin:6px 0 4px 20px}
+  .voie li,.controle li,.cadre li{margin-bottom:6px}
+  .voie .pour{
+    margin-top:10px;font-style:italic;color:var(--vert);font-size:.96rem;
+  }
+
+  .checklist{list-style:none;margin-left:2px}
+  .checklist li{padding-left:26px;position:relative}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;color:var(--vert);font-weight:bold;
+  }
+
+  /* ---------- Fermeture ---------- */
+  .fin{text-align:center;padding:36px 10px 6px}
+  .fin .grande{
+    font-size:clamp(1.25rem,3.6vw,1.6rem);font-style:italic;color:var(--or-pale);
+    max-width:640px;margin:0 auto 22px;line-height:1.55;
+  }
+  footer{
+    text-align:center;color:var(--creme-doux);font-size:.88rem;
+    margin-top:34px;font-style:italic;
+  }
+  a{color:var(--or-vif)}
+  @media (max-width:560px){
+    section{padding:22px 18px}
+    .retour-bar{justify-content:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="retour-bar">
+    <a class="retour" href="../index.html">← Retour à la salle d'embarquement</a>
+    <span class="lieu">Portail des Créateurs · Le Jardin des Créateurs</span>
+  </div>
+
+  <header>
+    <div class="portes-mini" aria-hidden="true"><span></span><span></span><span></span><span class="nouvelle"></span></div>
+    <h1>Le voyage ne s'arrête jamais
+      <span class="deviens">Deviens maintenant créateur</span>
+    </h1>
+    <p class="phrase-cle">« <strong>Deviens maintenant créateur</strong>, c'est ce qui rendra ce voyage infini. »</p>
+    <p class="signature">— la parole qui t'accueille au seuil du Jardin</p>
+  </header>
+
+  <section>
+    <h2>Bienvenue au Portail des Créateurs</h2>
+    <p>Ce portail est la promesse d'une porte de plus dans le Jardin : <em>la tienne</em>.</p>
+    <p>Le Jardin des Créateurs grandit par celles et ceux qui le visitent. Aujourd'hui, le sas d'embarquement compte trois portes. Demain, si tu le veux, il en comptera davantage — une pour chaque créateur qui aura proposé son monde. Chaque nouvelle porte ouvre un nouveau chemin, et le voyage ne s'arrête jamais.</p>
+    <p>Cette page t'explique, simplement, comment proposer ta création. Aucune compétence technique n'est exigée : il y a une voie pour chaque aisance, et nous sommes là pour t'aider à mettre ta scène en forme.</p>
+  </section>
+
+  <section>
+    <h2>Ce que tu peux proposer</h2>
+    <p>Une <strong>porte</strong> du Jardin : une étape du voyage qui porte ton regard, dans l'esprit du Jardin — les croyances que nous portons, et la création de notre monde intérieur. Cela peut prendre bien des formes :</p>
+    <div class="idees">
+      <div class="idee"><span class="ico">🎬</span><h3>Une scène</h3><p>Un moment filmé ou animé, une rencontre, un paysage qui parle.</p></div>
+      <div class="idee"><span class="ico">🎲</span><h3>Un jeu</h3><p>Une énigme, un exercice, une expérience à vivre et à traverser.</p></div>
+      <div class="idee"><span class="ico">🗣️</span><h3>Un discours</h3><p>Une parole qui éclaire, un savoir, un témoignage à transmettre.</p></div>
+      <div class="idee"><span class="ico">🌍</span><h3>Un monde</h3><p>Un univers entier à explorer, avec ses lieux et ses lois propres.</p></div>
+    </div>
+    <p style="margin-top:14px">Tu apportes ton contenu — une image, un texte, une vidéo, une idée. Si tes fichiers ne sont pas au bon format, nous les convertissons et les préparons de notre côté.</p>
+  </section>
+
+  <section>
+    <h2>Trois voies pour proposer</h2>
+    <p>Choisis celle qui te ressemble. Dans les trois cas, le résultat est le même : ta proposition arrive propre et complète, prête à être examinée.</p>
+
+    <div class="voie">
+      <h3><span class="badge">Voie 1</span>La voie simple — tu envoies, nous montons</h3>
+      <ul>
+        <li>Un <strong>téléphone</strong> suffit pour te filmer ou t'enregistrer.</li>
+        <li>Tu envoies tes fichiers par <strong>Drive, WeTransfer ou e-mail</strong> — les outils que tu connais déjà.</li>
+        <li>Tu joins une <strong>fiche d'une page</strong> : le titre de ta scène, ce qu'elle raconte, et ton texte s'il y en a un.</li>
+      </ul>
+      <p class="pour">Aucun compte GitHub, aucun logiciel, aucun code. Nous montons ta scène et la préparons pour le Jardin.</p>
+    </div>
+
+    <div class="voie">
+      <h3><span class="badge">Voie 2</span>La voie dépôt — tu déposes toi-même</h3>
+      <ul>
+        <li>Un <strong>compte GitHub gratuit</strong> et un navigateur suffisent.</li>
+        <li>Tu déposes tes fichiers par <strong>glisser-déposer</strong> dans l'interface web, en suivant le modèle fourni.</li>
+        <li>Une IA de ton côté — par exemple ChatGPT — peut t'aider à mettre ta proposition en forme.</li>
+      </ul>
+      <p class="pour">Pour celles et ceux qui aiment garder la main, sans avoir à programmer.</p>
+    </div>
+
+    <div class="voie">
+      <h3><span class="badge">Voie 3</span>La voie développeur — la demande d'intégration</h3>
+      <ul>
+        <li>Tu travailles avec tes outils habituels, sur une copie du projet.</li>
+        <li>Quand ta porte est prête, tu envoies une <strong>demande d'intégration</strong> (en anglais, une <em>pull request</em>) : c'est tout simplement un dossier qui dit « voici ce que je propose d'ajouter au Jardin ».</li>
+        <li>Ta proposition est examinée telle quelle, puis acceptée ou renvoyée avec des remarques.</li>
+      </ul>
+      <p class="pour">La voie complète, pour les créateurs qui construisent eux-mêmes leurs scènes interactives.</p>
+    </div>
+  </section>
+
+  <section class="cadre">
+    <h2>Le cadre que le projet te fournit</h2>
+    <p>Tu n'as pas à inventer la forme : le Jardin te donne un cadre, pour que ta porte s'ouvre harmonieusement à côté des autres.</p>
+    <ul class="checklist">
+      <li>Une <strong>scène modèle</strong> à copier, qui montre à quoi ressemble une porte terminée.</li>
+      <li>Les <strong>formats attendus</strong> : une vidéo <strong>horizontale et verticale</strong> (le Jardin se visite sur téléphone comme sur ordinateur), et des durées raisonnables.</li>
+      <li>Une <strong>petite liste de contrôle</strong> à parcourir avant l'envoi : titre, fiche, fichiers, droits.</li>
+      <li>Notre aide pour <strong>convertir et préparer</strong> tes fichiers s'ils ne sont pas au bon format.</li>
+    </ul>
+  </section>
+
+  <section class="controle">
+    <h2>Le contrôle reste entre de bonnes mains</h2>
+    <p>Le projet vit sur GitHub, et son fonctionnement est fait pour protéger à la fois le Jardin et ses créateurs :</p>
+    <ul>
+      <li>Le code du projet est <strong>visible par tous</strong>, mais <strong>modifiable par personne</strong> sans l'approbation d'Altur, le gardien du Jardin. Visible ne veut pas dire modifiable : c'est comme un livre en bibliothèque — chacun peut le lire, personne ne peut réécrire l'exemplaire officiel.</li>
+      <li>Chaque proposition arrive <strong>formatée</strong>, comme un dossier propre. Altur la <strong>prévisualise</strong> — il voit exactement ce qu'elle donnerait dans le jeu — puis il <strong>approuve ou refuse</strong>.</li>
+      <li><strong>Tout est historisé</strong> : chaque changement est enregistré, et une modification acceptée par erreur se défait en un clic. Rien ne peut être perdu ni altéré en secret.</li>
+      <li><strong>Tu gardes tes droits</strong> sur ta création. Tu autorises seulement son affichage dans le Jardin des Créateurs.</li>
+    </ul>
+  </section>
+
+  <div class="fin">
+    <p class="grande">« Deviens maintenant créateur, c'est ce qui rendra ce voyage infini. »</p>
+    <a class="retour" href="../index.html">← Retour à la salle d'embarquement</a>
+  </div>
+
+  <footer>Le Portail des Créateurs · Le Jardin des Créateurs — AlturLab</footer>
+
+</div>
+</body>
+</html>
