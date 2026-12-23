@@ -117,6 +117,8 @@
   .zone-accueil h3{color:var(--or-vif);font-weight:normal;font-size:1.15rem;margin:12px 0 6px}
   .zone-accueil p{color:var(--creme);font-size:.95rem}
   .lien-projet{text-align:center;margin-top:22px}
+  #accueil-mot .carte p{margin:0 0 12px;line-height:1.6}
+  #accueil-mot .carte p:last-child{margin-bottom:0}
   footer{text-align:center;color:var(--creme-doux);font-size:.85rem;font-style:italic;margin-top:36px}
   footer a{color:var(--or-vif)}
   @media (max-width:560px){ .carte{padding:18px 16px} .zone-cliquable .etiquette{font-size:.75rem} }
@@ -124,6 +126,16 @@
 </head>
 <body>
 <div class="wrap">
+
+  <!-- ============ MOT D'ACCUEIL D'ALTUR (visible sur l'accueil) ============ -->
+  <div id="accueil-mot">
+    <div class="carte">
+      <p>L’aventure que je vous propose ici est le fruit de nombreuses années de recherche et de réflexion.</p>
+      <p>Vous trouverez peut-être sa mise en scène un peu kitsch, et vous n’aurez pas tout à fait tort : je ne dispose pas des moyens techniques d’Hollywood.</p>
+      <p>Mais ne vous laissez pas tromper par les apparences. La richesse scientifique de cet univers contraste avec la modestie de sa réalisation.</p>
+      <p>Derrière le jeu se dessine une aventure intellectuelle : celle de l’exploration des mécanismes qui façonnent nos croyances et construisent notre réalité.</p>
+    </div>
+  </div>
 
   <!-- ============ ÉCRANS VIDÉO (générés) ============ -->
   <div id="ecrans-video"></div>
@@ -331,12 +343,6 @@
   <!-- ============ ACCUEIL : MOT D'ACCUEIL, LOGOS DES ZONES, EXPLICATIONS ============ -->
   <!-- Visible uniquement sur l'écran d'accueil (basculé par aller()). -->
   <div id="accueil-extras">
-    <div class="carte">
-      <p>Le Jardin des Créateurs vous propose un voyage pour réexaminer vos croyances et apprendre à comprendre leur fonctionnement.</p>
-      <p>Vous deviendrez progressivement le navigateur, l'architecte et le créateur de votre monde intérieur.</p>
-      <p><em>Devenir le créateur de ses propres croyances. Forger son monde intérieur.</em></p>
-    </div>
-
     <p class="zones-titre" style="font-size:1.05rem;line-height:1.55">Ces logos représentent les six grands domaines de croyance que nous avons pu identifier. En prendre conscience vous aidera à devenir maître de votre destin. Vous retrouverez ces logos dans le poste de pilotage de l'Arcatur, pour approfondir leur signification.</p>
     <div class="zones-grille">
       <figure class="zone-accueil">
@@ -486,6 +492,8 @@ function aller(id){
   if(!sec){ id = "accueil"; sec = document.getElementById("ecran-accueil"); }
   var extras = document.getElementById("accueil-extras");
   if(extras) extras.style.display = (id === "accueil") ? "" : "none";
+  var mot = document.getElementById("accueil-mot");
+  if(mot) mot.style.display = (id === "accueil") ? "" : "none";
   sec.classList.add("actif");
   noeudCourant = id; etat.noeud = id; sauver();
   if(id === "sas" || id === "sas-choix") compter("embarquement");
