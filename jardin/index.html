@@ -125,10 +125,6 @@
 <body>
 <div class="wrap">
 
-  <header class="top">
-    <div class="brand">🌿 Le Jardin des Créateurs<small>un voyage à travers les croyances — AlturLab</small></div>
-  </header>
-
   <!-- ============ ÉCRANS VIDÉO (générés) ============ -->
   <div id="ecrans-video"></div>
 
@@ -393,7 +389,7 @@
 /* ---------- Données : écrans vidéo ---------- */
 /* fin: écran affiché à la fin de la vidéo. chaine: vidéo suivante jouée automatiquement. */
 var VIDEOS = {
-  "accueil":               {titre:"Bienvenue au Jardin des Créateurs", fin:"accueil-choix"},
+  "accueil":               {titre:"", fin:"accueil-choix"},
   "discussion-savants":    {titre:"Discussion avec les savants", fin:"conclusion-altur"},
   "conclusion-altur":      {titre:"La conclusion d'Altur", fin:"sas"},
   "sas":                   {titre:"L'Aéroport — la salle d'embarquement", fin:"sas-choix"},
@@ -461,7 +457,7 @@ Object.keys(VIDEOS).forEach(function(id){
   sec.innerHTML = '<h1 class="titre-ecran"></h1>' +
     '<div class="lecteur"><video controls playsinline preload="metadata"></video></div>' +
     '<div class="rang"><button type="button" class="btn-suite">Continuer ▸</button></div>';
-  sec.querySelector(".titre-ecran").textContent = VIDEOS[id].titre;
+  var h1v = sec.querySelector(".titre-ecran"); h1v.textContent = VIDEOS[id].titre; if(!VIDEOS[id].titre) h1v.style.display = "none";
   conteneur.appendChild(sec);
 });
 Object.keys(CHOIX).forEach(function(id){
