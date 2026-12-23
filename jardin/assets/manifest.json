@@ -2,13 +2,13 @@
  "videos": [
   {
    "file": "accueil-16x9.mp4",
-   "duration_seconds": 75.92,
-   "size_bytes": 1516112
+   "duration_seconds": 79.92,
+   "size_bytes": 1593143
   },
   {
    "file": "accueil-9x16.mp4",
-   "duration_seconds": 75.92,
-   "size_bytes": 1705550
+   "duration_seconds": 79.92,
+   "size_bytes": 1793948
   },
   {
    "file": "albatur-16x9.mp4",
@@ -121,16 +121,6 @@
    "size_bytes": 989961
   },
   {
-   "file": "graphiste-16x9.mp4",
-   "duration_seconds": 81.657,
-   "size_bytes": 986360
-  },
-  {
-   "file": "graphiste-9x16.mp4",
-   "duration_seconds": 81.657,
-   "size_bytes": 1138788
-  },
-  {
    "file": "ia-pont-16x9.mp4",
    "duration_seconds": 67.033,
    "size_bytes": 1016307
@@ -182,23 +172,23 @@
   },
   {
    "file": "poste-presentation-16x9.mp4",
-   "duration_seconds": 510.208,
-   "size_bytes": 10611629
+   "duration_seconds": 617.868,
+   "size_bytes": 18699928
   },
   {
    "file": "poste-presentation-9x16.mp4",
-   "duration_seconds": 510.208,
-   "size_bytes": 10855822
+   "duration_seconds": 617.868,
+   "size_bytes": 19491289
   },
   {
    "file": "professeur-16x9.mp4",
    "duration_seconds": 1062.502,
-   "size_bytes": 45403487
+   "size_bytes": 45370024
   },
   {
    "file": "professeur-9x16.mp4",
    "duration_seconds": 1062.502,
-   "size_bytes": 43817519
+   "size_bytes": 43711048
   },
   {
    "file": "religion-16x9.mp4",
@@ -252,5 +242,5 @@
   }
  ],
  "video_count": 50,
- "total_video_size_bytes": 327131710
+ "total_video_size_bytes": 343715542
 }
