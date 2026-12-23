@@ -119,6 +119,8 @@
   .lien-projet{text-align:center;margin-top:22px}
   #accueil-mot .carte p{margin:0 0 12px;line-height:1.6}
   #accueil-mot .carte p:last-child{margin-bottom:0}
+  /* En portrait, le mot d'accueil est déjà intégré à l'image d'ouverture du film 9:16 : on masque le texte HTML. */
+  @media (orientation: portrait){ #accueil-mot{display:none !important} }
   footer{text-align:center;color:var(--creme-doux);font-size:.85rem;font-style:italic;margin-top:36px}
   footer a{color:var(--or-vif)}
   @media (max-width:560px){ .carte{padding:18px 16px} .zone-cliquable .etiquette{font-size:.75rem} }
