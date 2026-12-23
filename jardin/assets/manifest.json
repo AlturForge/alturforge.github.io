@@ -1,0 +1,256 @@
+{
+ "videos": [
+  {
+   "file": "accueil-16x9.mp4",
+   "duration_seconds": 75.92,
+   "size_bytes": 1516112
+  },
+  {
+   "file": "accueil-9x16.mp4",
+   "duration_seconds": 75.92,
+   "size_bytes": 1705550
+  },
+  {
+   "file": "albatur-16x9.mp4",
+   "duration_seconds": 613.196,
+   "size_bytes": 10891279
+  },
+  {
+   "file": "albatur-9x16.mp4",
+   "duration_seconds": 613.196,
+   "size_bytes": 14171430
+  },
+  {
+   "file": "albatur-leane-16x9.mp4",
+   "duration_seconds": 458.08,
+   "size_bytes": 7031667
+  },
+  {
+   "file": "albatur-leane-9x16.mp4",
+   "duration_seconds": 458.08,
+   "size_bytes": 6343103
+  },
+  {
+   "file": "alix-akasha-16x9.mp4",
+   "duration_seconds": 309.32,
+   "size_bytes": 7601021
+  },
+  {
+   "file": "alix-akasha-9x16.mp4",
+   "duration_seconds": 309.32,
+   "size_bytes": 6264104
+  },
+  {
+   "file": "amarrage-16x9.mp4",
+   "duration_seconds": 46.042,
+   "size_bytes": 1770525
+  },
+  {
+   "file": "amarrage-9x16.mp4",
+   "duration_seconds": 46.042,
+   "size_bytes": 1739790
+  },
+  {
+   "file": "arbre-16x9.mp4",
+   "duration_seconds": 262.5,
+   "size_bytes": 2295730
+  },
+  {
+   "file": "arbre-9x16.mp4",
+   "duration_seconds": 262.5,
+   "size_bytes": 2368569
+  },
+  {
+   "file": "cheminement-akasha-16x9.mp4",
+   "duration_seconds": 147.0,
+   "size_bytes": 3185684
+  },
+  {
+   "file": "cheminement-akasha-9x16.mp4",
+   "duration_seconds": 147.0,
+   "size_bytes": 3303560
+  },
+  {
+   "file": "cheminement-noosphere-16x9.mp4",
+   "duration_seconds": 137.01,
+   "size_bytes": 1957930
+  },
+  {
+   "file": "cheminement-noosphere-9x16.mp4",
+   "duration_seconds": 137.01,
+   "size_bytes": 2086696
+  },
+  {
+   "file": "conclusion-altur-16x9.mp4",
+   "duration_seconds": 60.9,
+   "size_bytes": 1206551
+  },
+  {
+   "file": "conclusion-altur-9x16.mp4",
+   "duration_seconds": 60.9,
+   "size_bytes": 1967625
+  },
+  {
+   "file": "discussion-savants-16x9.mp4",
+   "duration_seconds": 111.12,
+   "size_bytes": 5324632
+  },
+  {
+   "file": "discussion-savants-9x16.mp4",
+   "duration_seconds": 111.12,
+   "size_bytes": 5192632
+  },
+  {
+   "file": "embarquement-16x9.mp4",
+   "duration_seconds": 69.6,
+   "size_bytes": 2358583
+  },
+  {
+   "file": "embarquement-9x16.mp4",
+   "duration_seconds": 69.6,
+   "size_bytes": 1934483
+  },
+  {
+   "file": "gaia-16x9.mp4",
+   "duration_seconds": 80.73,
+   "size_bytes": 939915
+  },
+  {
+   "file": "gaia-9x16.mp4",
+   "duration_seconds": 80.73,
+   "size_bytes": 989961
+  },
+  {
+   "file": "graphiste-16x9.mp4",
+   "duration_seconds": 81.657,
+   "size_bytes": 986360
+  },
+  {
+   "file": "graphiste-9x16.mp4",
+   "duration_seconds": 81.657,
+   "size_bytes": 1138788
+  },
+  {
+   "file": "ia-pont-16x9.mp4",
+   "duration_seconds": 67.033,
+   "size_bytes": 1016307
+  },
+  {
+   "file": "ia-pont-9x16.mp4",
+   "duration_seconds": 67.033,
+   "size_bytes": 1746827
+  },
+  {
+   "file": "matrix-16x9.mp4",
+   "duration_seconds": 494.12,
+   "size_bytes": 8588257
+  },
+  {
+   "file": "matrix-9x16.mp4",
+   "duration_seconds": 494.12,
+   "size_bytes": 8163294
+  },
+  {
+   "file": "matrix-logo-jingle-16x9.mp4",
+   "duration_seconds": 10.0,
+   "size_bytes": 164303
+  },
+  {
+   "file": "matrix-logo-jingle-9x16.mp4",
+   "duration_seconds": 10.0,
+   "size_bytes": 163452
+  },
+  {
+   "file": "meme-16x9.mp4",
+   "duration_seconds": 179.96,
+   "size_bytes": 4136673
+  },
+  {
+   "file": "meme-9x16.mp4",
+   "duration_seconds": 179.96,
+   "size_bytes": 3906239
+  },
+  {
+   "file": "origine-16x9.mp4",
+   "duration_seconds": 716.8,
+   "size_bytes": 8156669
+  },
+  {
+   "file": "origine-9x16.mp4",
+   "duration_seconds": 715.24,
+   "size_bytes": 8069929
+  },
+  {
+   "file": "poste-presentation-16x9.mp4",
+   "duration_seconds": 510.208,
+   "size_bytes": 10611629
+  },
+  {
+   "file": "poste-presentation-9x16.mp4",
+   "duration_seconds": 510.208,
+   "size_bytes": 10855822
+  },
+  {
+   "file": "professeur-16x9.mp4",
+   "duration_seconds": 1062.502,
+   "size_bytes": 45403487
+  },
+  {
+   "file": "professeur-9x16.mp4",
+   "duration_seconds": 1062.502,
+   "size_bytes": 43817519
+  },
+  {
+   "file": "religion-16x9.mp4",
+   "duration_seconds": 263.2,
+   "size_bytes": 3856768
+  },
+  {
+   "file": "religion-9x16.mp4",
+   "duration_seconds": 263.2,
+   "size_bytes": 3790745
+  },
+  {
+   "file": "sas-16x9.mp4",
+   "duration_seconds": 80.88,
+   "size_bytes": 1947207
+  },
+  {
+   "file": "sas-9x16.mp4",
+   "duration_seconds": 80.88,
+   "size_bytes": 1813567
+  },
+  {
+   "file": "vagabond-16x9.mp4",
+   "duration_seconds": 597.367,
+   "size_bytes": 15733605
+  },
+  {
+   "file": "vagabond-9x16.mp4",
+   "duration_seconds": 597.367,
+   "size_bytes": 17476376
+  },
+  {
+   "file": "voyage-16x9.mp4",
+   "duration_seconds": 169.643,
+   "size_bytes": 6466723
+  },
+  {
+   "file": "voyage-9x16.mp4",
+   "duration_seconds": 169.643,
+   "size_bytes": 4628386
+  },
+  {
+   "file": "epistemologie-16x9.mp4",
+   "duration_seconds": 689.03,
+   "size_bytes": 10242652
+  },
+  {
+   "file": "epistemologie-9x16.mp4",
+   "duration_seconds": 689.03,
+   "size_bytes": 10102994
+  }
+ ],
+ "video_count": 50,
+ "total_video_size_bytes": 327131710
+}
