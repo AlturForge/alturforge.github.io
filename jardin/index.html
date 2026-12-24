@@ -34,6 +34,8 @@
   button:hover,.btn:hover{background:rgba(217,164,65,.16);color:var(--or-pale)}
   button.principal{background:linear-gradient(180deg,var(--or-vif),var(--or));color:#241708;border-color:var(--or-vif);font-weight:bold}
   button.principal:hover{filter:brightness(1.08);color:#241708}
+  a.principal{background:linear-gradient(180deg,var(--or-vif),var(--or));color:#241708;border-color:var(--or-vif);font-weight:bold}
+  a.principal:hover{filter:brightness(1.08);color:#241708}
   button.zone{background:var(--vert-fond);border-color:rgba(127,201,127,.55)}
   button.zone:hover{background:rgba(64,160,80,.45)}
   button:disabled{opacity:.45;cursor:default}
@@ -334,6 +336,17 @@
     </div>
   </section>
 
+  <!-- ============ COMPRENDRE LE PROJET : ARBORESCENCE ============ -->
+  <section class="ecran" id="ecran-comprendre-choix">
+    <h1 class="titre-ecran">Comprendre le projet</h1>
+    <div class="rang colonne">
+      <a class="btn" href="https://alturforge.github.io/noel/jardin-des-croyances.html" target="_blank" rel="noopener">📖 Le projet expliqué</a>
+      <button type="button" data-goto="savants-choix">🎓 Les dialogues des savants</button>
+      <button type="button" disabled>🔗 Autres sources — à venir</button>
+      <button type="button" data-goto="accueil">↩ Retour à l'accueil</button>
+    </div>
+  </section>
+
   <!-- ============ PARFUM (interlude) ============ -->
   <div class="parfum" id="parfum">
     <div class="boite">
@@ -345,7 +358,7 @@
   <!-- ============ ACCUEIL : MOT D'ACCUEIL, LOGOS DES ZONES, EXPLICATIONS ============ -->
   <!-- Visible uniquement sur l'écran d'accueil (basculé par aller()). -->
   <div id="accueil-extras">
-    <p class="lien-projet" style="text-align:center;margin:18px 0 6px"><a class="btn" href="https://alturforge.github.io/noel/jardin-des-croyances.html" target="_blank" rel="noopener">Comprendre le projet</a></p>
+    <p class="lien-projet" style="text-align:center;margin:18px 0 6px"><button type="button" class="btn" data-goto="comprendre-choix">Comprendre le projet</button></p>
     <h2 class="zones-titre">Les différents visages de la croyance</h2>
     <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Ces logos représentent les six grands domaines de croyance que nous avons pu identifier. En prendre conscience vous aidera à devenir maître de votre destin. Vous retrouverez ces logos dans le poste de pilotage de l'Arcatur, pour approfondir leur signification.</p>
     <div class="zones-grille">
@@ -426,7 +439,12 @@ var VIDEOS = {
 var CHOIX = {
   "accueil-choix": {titre:"Que veux-tu faire ?", boutons:[
     {label:"🚀 Embarquer", goto:"sas", principal:true},
-    {label:"🎓 Discuter avec les savants", goto:"discussion-savants"}
+    {label:"🎓 Discuter avec les savants", goto:"savants-choix"}
+  ]},
+  "savants-choix": {titre:"Les dialogues des savants", boutons:[
+    {label:"Dialogue n°1 — Les différents visages de la croyance (12 min)", lien:"https://youtu.be/UKaLwD88hkM", principal:true},
+    {label:"La discussion — le film court (2 min)", goto:"discussion-savants"},
+    {label:"↩ Retour", goto:"comprendre-choix"}
   ]},
   "retours-zone": {titre:"Où veux-tu aller ?", boutons:[
     {label:"🎛 Poste de pilotage", goto:"poste-panneau", principal:true},
@@ -476,9 +494,16 @@ Object.keys(CHOIX).forEach(function(id){
   sec.querySelector(".titre-ecran").textContent = CHOIX[id].titre;
   var rang = sec.querySelector(".rang");
   CHOIX[id].boutons.forEach(function(b){
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.textContent = b.label; btn.setAttribute("data-goto", b.goto);
-    if(b.principal) btn.className = "principal";
+    var btn;
+    if(b.lien){
+      btn = document.createElement("a");
+      btn.className = "btn"; btn.href = b.lien; btn.target = "_blank"; btn.rel = "noopener";
+    } else {
+      btn = document.createElement("button");
+      btn.type = "button"; btn.setAttribute("data-goto", b.goto);
+    }
+    btn.textContent = b.label;
+    if(b.principal) btn.classList.add("principal");
     rang.appendChild(btn);
   });
   conteneur.appendChild(sec);
