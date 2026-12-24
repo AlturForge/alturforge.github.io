@@ -463,7 +463,7 @@ Object.keys(VIDEOS).forEach(function(id){
   sec.className = "ecran"; sec.id = "ecran-" + id;
   sec.innerHTML = '<h1 class="titre-ecran"></h1>' +
     '<div class="lecteur"><video controls playsinline preload="metadata"></video></div>' +
-    '<div class="rang"><button type="button" class="btn-suite">Continuer ▸</button></div>';
+    '<div class="rang"><button type="button" class="btn-suite">Passer cette étape ▸</button></div>';
   var h1v = sec.querySelector(".titre-ecran"); h1v.textContent = VIDEOS[id].titre; if(!VIDEOS[id].titre) h1v.style.display = "none";
   conteneur.appendChild(sec);
 });
