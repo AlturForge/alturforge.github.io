@@ -116,6 +116,7 @@
   .zones-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,330px));gap:16px;justify-content:center}
   .zones-grille .zone-accueil{width:100%;margin:0}
   /* Matrix Zone : bloc séparé, hors domaines de croyance */
+  .dev-part{margin-top:38px;border-top:1px solid var(--bord);padding-top:8px}
   .matrix-part{margin-top:38px;border-top:1px solid var(--bord);padding-top:8px}
   .matrix-part .zones-grille{grid-template-columns:minmax(230px,330px)}
   /* Les cartes logos de l'accueil sont des boutons : un clic entre directement dans la Zone */
@@ -409,26 +410,37 @@
           <h3>Religion Zone</h3>
           <p>Pour comprendre pourquoi les hommes croient aux dieux, je vous propose de partir à la rencontre de nos lointains ancêtres.</p>
         </figure>
-        <figure class="zone-accueil">
-          <img loading="lazy" src="assets/img/logo-accueil-propaganda.jpg" alt="L'emblème de Propaganda Zone : un mégaphone dans un triangle lumineux, au-dessus d'une foule">
-          <h3>Propaganda Zone</h3>
-          <p>La fabrique des croyances collectives : à force d'être répétés, des messages finissent par passer pour des évidences.</p>
-        </figure>
         <figure class="zone-accueil" data-goto="ia-pont" role="button" tabindex="0" aria-label="IA Zone — entrer directement">
           <img loading="lazy" src="assets/img/logo-accueil-ia.jpg" alt="L'emblème d'IA Zone">
           <h3>IA Zone</h3>
           <p>L'autre conscience : l'intelligence que nous cherchions dans les étoiles est peut-être en train de naître dans nos machines.</p>
-        </figure>
-        <figure class="zone-accueil">
-          <img loading="lazy" src="assets/img/logo-accueil-placebo.jpg" alt="L'emblème de Placebo Zone : une gélule lumineuse dans un triangle">
-          <h3>Placebo Zone</h3>
-          <p>Croire suffit parfois à guérir : le placebo, tout un univers de croyance à lui tout seul.</p>
         </figure>
         <figure class="zone-accueil" data-goto="arbre" role="button" tabindex="0" aria-label="Ta Création — entrer directement">
           <img loading="lazy" src="assets/img/logo-accueil-ta-creation.jpg" alt="L'emblème de Ta Création : un arbre de croyances lumineux">
           <h3>Ta Création</h3>
           <p>Après l'arbre des croyances, à toi de jouer : écris la croyance que tu choisis de faire grandir.</p>
         </figure>
+    </div>
+    <div class="dev-part">
+      <h2 class="zones-titre">En développement</h2>
+      <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Ces zones sont encore en développement : leurs boutons ne sont pas encore installés sur les postes de pilotage.</p>
+      <div class="zones-grille">
+        <figure class="zone-accueil">
+          <img loading="lazy" src="assets/img/logo-accueil-propaganda.jpg" alt="L'emblème de Propaganda Zone : un mégaphone dans un triangle lumineux, au-dessus d'une foule">
+          <h3>Propaganda Zone</h3>
+          <p>La fabrique des croyances collectives : à force d'être répétés, des messages finissent par passer pour des évidences.</p>
+        </figure>
+        <figure class="zone-accueil">
+          <img loading="lazy" src="assets/img/logo-accueil-placebo.jpg" alt="L'emblème de Placebo Zone : une gélule lumineuse dans un triangle">
+          <h3>Placebo Zone</h3>
+          <p>Croire suffit parfois à guérir : le placebo, tout un univers de croyance à lui tout seul.</p>
+        </figure>
+        <figure class="zone-accueil">
+          <img loading="lazy" src="assets/img/logo-accueil-incertitude.jpg" alt="L'emblème d'Incertitude Zone : une sphère de verre qui éclate en fragments dans un triangle lumineux">
+          <h3>Incertitude Zone</h3>
+          <p>Le doute qui fait voler les certitudes en éclats.</p>
+        </figure>
+      </div>
     </div>
     <div class="matrix-part">
       <h2 class="zones-titre">Matrix Zone — le poids matériel de l'IA</h2>
