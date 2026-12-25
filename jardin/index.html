@@ -113,9 +113,11 @@
   /* Accueil : mot d'accueil, logos des Zones en grand, lien explications */
   #accueil-extras .zones-titre{text-align:center;color:var(--or-pale);font-weight:normal;font-size:clamp(1.2rem,3.2vw,1.6rem);margin:30px 0 4px}
   #accueil-extras .zones-sous-titre{text-align:center;color:var(--creme-doux);font-style:italic;margin-bottom:16px}
-  .zones-pyramide{display:flex;flex-direction:column;gap:16px}
-  .zones-rang{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  .zones-rang .zone-accueil{flex:1 1 230px;max-width:330px}
+  .zones-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,330px));gap:16px;justify-content:center}
+  .zones-grille .zone-accueil{width:100%;margin:0}
+  /* Matrix Zone : bloc séparé, hors domaines de croyance */
+  .matrix-part{margin-top:38px;border-top:1px solid var(--bord);padding-top:8px}
+  .matrix-part .zones-grille{grid-template-columns:minmax(230px,330px)}
   /* Les cartes logos de l'accueil sont des boutons : un clic entre directement dans la Zone */
   .zone-accueil[data-goto]{cursor:pointer;transition:border-color .18s,box-shadow .18s}
   .zone-accueil[data-goto]:hover,.zone-accueil[data-goto]:focus-visible,.zone-accueil[data-goto]:active{border-color:var(--or-vif);box-shadow:0 0 26px rgba(242,198,109,.38);outline:none}
@@ -393,42 +395,52 @@
   <div id="accueil-extras">
     <p class="lien-projet" style="text-align:center;margin:18px 0 6px"><button type="button" class="btn" data-goto="comprendre-choix">Comprendre le projet</button></p>
     <h2 class="zones-titre">Les différents visages de la croyance</h2>
-    <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Ces logos représentent les six grands domaines de croyance que nous avons pu identifier. En prendre conscience vous aidera à devenir maître de votre destin. Vous retrouverez ces logos dans le poste de pilotage de l'Arcatur, pour approfondir leur signification.</p>
-    <div class="zones-pyramide">
-      <div class="zones-rang">
-        <figure class="zone-accueil" data-goto="arbre" role="button" tabindex="0" aria-label="Ta Création — entrer directement">
-          <img loading="lazy" src="assets/img/logo-accueil-ta-creation.jpg" alt="L'emblème de Ta Création : un arbre de croyances lumineux">
-          <h3>Ta Création</h3>
-          <p>Après l'arbre des croyances, à toi de jouer : écris la croyance que tu choisis de faire grandir.</p>
+    <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Ces logos représentent les grands domaines de croyance que nous avons pu identifier. En prendre conscience vous aidera à devenir maître de votre destin. Vous retrouverez ces logos dans le poste de pilotage de l'Arcatur, pour approfondir leur signification.</p>
+    <div class="zones-grille">
+        <figure class="zone-accueil" data-goto="origine" role="button" tabindex="0" aria-label="Origine Zone — entrer directement">
+          <img loading="lazy" src="assets/img/logo-accueil-origine.jpg" alt="L'emblème d'Origine Zone : un fœtus dans un triangle lumineux">
+          <h3>Origine Zone</h3>
+          <p>L'empreinte périnatale : les croyances issues des expériences fortes liées à la naissance, selon les matrices de Stanislav Grof.</p>
         </figure>
-      </div>
-      <div class="zones-rang">
-        <figure class="zone-accueil" data-goto="matrix-chaine" role="button" tabindex="0" aria-label="Matrix Zone — entrer directement">
-          <img loading="lazy" src="assets/img/logo-accueil-matrix.jpg" alt="L'emblème de Matrix Zone">
-          <h3>Matrix Zone</h3>
-          <p>Notre rêve numérique a un corps, et ce corps a un poids : le coût réel de l'intelligence artificielle.</p>
+        <figure class="zone-accueil" data-goto="meme" role="button" tabindex="0" aria-label="Meme Zone — entrer directement">
+          <img loading="lazy" src="assets/img/logo-accueil-meme.jpg" alt="L'emblème de Meme Zone : une tête de circuit imprimé qui émet des bulles de parole">
+          <h3>Meme Zone</h3>
+          <p>Des idées qui se copient et se multiplient de cerveau en cerveau — apprends à les repérer et à déjouer leurs pièges.</p>
+        </figure>
+        <figure class="zone-accueil" data-goto="religion" role="button" tabindex="0" aria-label="Religion Zone — entrer directement">
+          <img loading="lazy" src="assets/img/logo-accueil-religion.jpg" alt="L'emblème de Religion Zone">
+          <h3>Religion Zone</h3>
+          <p>Pour comprendre pourquoi les hommes croient aux dieux, je vous propose de partir à la rencontre de nos lointains ancêtres.</p>
+        </figure>
+        <figure class="zone-accueil">
+          <img loading="lazy" src="assets/img/logo-accueil-propaganda.jpg" alt="L'emblème de Propaganda Zone : un mégaphone dans un triangle lumineux, au-dessus d'une foule">
+          <h3>Propaganda Zone</h3>
+          <p>La fabrique des croyances collectives : à force d'être répétés, des messages finissent par passer pour des évidences.</p>
         </figure>
         <figure class="zone-accueil" data-goto="ia-pont" role="button" tabindex="0" aria-label="IA Zone — entrer directement">
           <img loading="lazy" src="assets/img/logo-accueil-ia.jpg" alt="L'emblème d'IA Zone">
           <h3>IA Zone</h3>
           <p>L'autre conscience : l'intelligence que nous cherchions dans les étoiles est peut-être en train de naître dans nos machines.</p>
         </figure>
-      </div>
-      <div class="zones-rang">
-        <figure class="zone-accueil" data-goto="meme" role="button" tabindex="0" aria-label="Meme Zone — entrer directement">
-          <img loading="lazy" src="assets/img/logo-accueil-meme.jpg" alt="L'emblème de Meme Zone : une tête de circuit imprimé qui émet des bulles de parole">
-          <h3>Meme Zone</h3>
-          <p>Des idées qui se copient et se multiplient de cerveau en cerveau — apprends à les repérer et à déjouer leurs pièges.</p>
+        <figure class="zone-accueil">
+          <img loading="lazy" src="assets/img/logo-accueil-placebo.jpg" alt="L'emblème de Placebo Zone : une gélule lumineuse dans un triangle">
+          <h3>Placebo Zone</h3>
+          <p>Croire suffit parfois à guérir : le placebo, tout un univers de croyance à lui tout seul.</p>
         </figure>
-        <figure class="zone-accueil" data-goto="origine" role="button" tabindex="0" aria-label="Origine Zone — entrer directement">
-          <img loading="lazy" src="assets/img/logo-accueil-origine.jpg" alt="L'emblème d'Origine Zone : un fœtus dans un triangle lumineux">
-          <h3>Origine Zone</h3>
-          <p>L'empreinte périnatale : les croyances issues des expériences fortes liées à la naissance, selon les matrices de Stanislav Grof.</p>
+        <figure class="zone-accueil" data-goto="arbre" role="button" tabindex="0" aria-label="Ta Création — entrer directement">
+          <img loading="lazy" src="assets/img/logo-accueil-ta-creation.jpg" alt="L'emblème de Ta Création : un arbre de croyances lumineux">
+          <h3>Ta Création</h3>
+          <p>Après l'arbre des croyances, à toi de jouer : écris la croyance que tu choisis de faire grandir.</p>
         </figure>
-        <figure class="zone-accueil" data-goto="religion" role="button" tabindex="0" aria-label="Religion Zone — entrer directement">
-          <img loading="lazy" src="assets/img/logo-accueil-religion.jpg" alt="L'emblème de Religion Zone">
-          <h3>Religion Zone</h3>
-          <p>Pour comprendre pourquoi les hommes croient aux dieux, je vous propose de partir à la rencontre de nos lointains ancêtres.</p>
+    </div>
+    <div class="matrix-part">
+      <h2 class="zones-titre">Matrix Zone — le poids matériel de l'IA</h2>
+      <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Matrix Zone n'est pas un domaine de croyance : c'est le poids bien réel de l'intelligence artificielle — ses machines, son énergie, son eau. Avant de rêver avec les machines, il faut regarder ce corps en face.</p>
+      <div class="zones-grille">
+        <figure class="zone-accueil" data-goto="matrix-chaine" role="button" tabindex="0" aria-label="Matrix Zone — entrer directement">
+          <img loading="lazy" src="assets/img/logo-accueil-matrix.jpg" alt="L'emblème de Matrix Zone">
+          <h3>Matrix Zone</h3>
+          <p>Notre rêve numérique a un corps, et ce corps a un poids : le coût réel de l'intelligence artificielle.</p>
         </figure>
       </div>
     </div>
