@@ -125,6 +125,16 @@
   @media (orientation: portrait){ #accueil-mot{display:none !important} }
   footer{text-align:center;color:var(--creme-doux);font-size:.85rem;font-style:italic;margin-top:36px}
   footer a{color:var(--or-vif)}
+  /* Lien de soutien discret, en bas de tous les écrans (demande d'Altur, 2026-12-25) */
+  .don{margin-bottom:10px}
+  .don a{
+    color:var(--creme-doux);font-size:.88rem;font-style:normal;text-decoration:none;
+    border:1px solid var(--bord);border-radius:999px;padding:5px 14px;display:inline-block;background:rgba(36,23,8,.55);
+  }
+  .don a:hover{color:var(--or-pale);background:rgba(217,164,65,.16)}
+  .don-ecran{margin-top:10px;text-align:center}
+  .don-ecran a{color:var(--creme-doux);font-size:.85rem;text-decoration:none}
+  .don-ecran a:hover{color:var(--or-vif)}
   @media (max-width:560px){ .carte{padding:18px 16px} .zone-cliquable .etiquette{font-size:.75rem} }
 </style>
 </head>
@@ -402,7 +412,7 @@
     <button id="btn-recommencer" type="button">Recommencer le voyage</button>
   </div>
 
-  <footer>Le Jardin des Créateurs — AlturLab · Séquence jouable · <a href="https://alturforge.github.io/noel/jardin-des-croyances.html" target="_blank" rel="noopener">Comprendre le projet</a></footer>
+  <footer><div class="don"><a href="https://www.paypal.com/qrcodes/p2pqrc/6VGTQE5EJAN7E" target="_blank" rel="noopener">♥ Soutenir le Jardin</a></div>Le Jardin des Créateurs — AlturLab · Séquence jouable · <a href="https://alturforge.github.io/noel/jardin-des-croyances.html" target="_blank" rel="noopener">Comprendre le projet</a></footer>
 </div>
 
 <script>
@@ -484,7 +494,8 @@ Object.keys(VIDEOS).forEach(function(id){
   sec.className = "ecran"; sec.id = "ecran-" + id;
   sec.innerHTML = '<h1 class="titre-ecran"></h1>' +
     '<div class="lecteur"><video controls playsinline preload="metadata"></video></div>' +
-    '<div class="rang"><button type="button" class="btn-suite">Passer cette étape ▸</button></div>';
+    '<div class="rang"><button type="button" class="btn-suite">Passer cette étape ▸</button></div>' +
+    '<div class="don-ecran"><a href="https://www.paypal.com/qrcodes/p2pqrc/6VGTQE5EJAN7E" target="_blank" rel="noopener">♥ Soutenir le Jardin</a></div>';
   var h1v = sec.querySelector(".titre-ecran"); h1v.textContent = VIDEOS[id].titre; if(!VIDEOS[id].titre) h1v.style.display = "none";
   conteneur.appendChild(sec);
 });
