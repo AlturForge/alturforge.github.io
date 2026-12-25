@@ -215,7 +215,7 @@
       <button class="zone-cliquable" data-entree="origine" style="left:34.5%;top:76.7%;width:10.9%;height:16.1%" aria-label="Origine Zone"><span class="etiquette">Origine Zone</span></button>
       <button class="zone-cliquable" data-entree="religion" style="left:47%;top:76.6%;width:11%;height:16.2%" aria-label="Religion Zone"><span class="etiquette">Religion Zone</span></button>
       <button class="zone-cliquable" data-goto="cheminement-noosphere" style="left:60%;top:38.1%;width:14%;height:17.3%" aria-label="Curseur : Noosphère"><span class="etiquette">Noosphère</span></button>
-      <button class="zone-cliquable" data-goto="gaia" style="left:60%;top:55.4%;width:14%;height:17.3%" aria-label="Curseur : Gaïa"><span class="etiquette">Gaïa</span></button>
+      <button class="zone-cliquable" data-goto="retour-terre" style="left:60%;top:55.4%;width:14%;height:17.3%" aria-label="Curseur : Gaïa"><span class="etiquette">Gaïa</span></button>
       <button class="zone-cliquable" data-goto="cheminement-akasha" style="left:60%;top:72.7%;width:14%;height:17.3%" aria-label="Curseur : Akasha"><span class="etiquette">Akasha</span></button>
     </div>
     <div class="rang">
@@ -346,6 +346,22 @@
     </div>
   </section>
 
+  <!-- ============ RETOUR SUR TERRE (remplace l'ancien discours d'arrêt d'Altur, décision 2026-12-25) ============ -->
+  <section class="ecran" id="ecran-retour-terre">
+    <h1 class="titre-ecran">Retour sur Terre</h1>
+    <div class="lecteur">
+      <img class="fond" src="assets/img/poster-albatur-16x9.jpg" alt="Le capitaine Albatur, devant la galaxie">
+    </div>
+    <div class="carte">
+      <p>Après les mondes que l'on invente, il reste la terre, bien réelle. C'est là que Léane nous attend.</p>
+    </div>
+    <div class="rang colonne">
+      <button class="principal" data-goto="gaia">Rencontrer Léane — son avertissement</button>
+      <a class="btn" href="https://sat-centre.ch/videos/" target="_blank" rel="noopener">Une vraie consultation — le site de Léane</a>
+      <button data-goto="sas-choix">↩ Salle d'embarquement</button>
+    </div>
+  </section>
+
   <!-- ============ COMPRENDRE LE PROJET : ARBORESCENCE ============ -->
   <section class="ecran" id="ecran-comprendre-choix">
     <h1 class="titre-ecran">Comprendre le projet</h1>
@@ -428,8 +444,8 @@ var VIDEOS = {
   "embarquement":          {titre:"Embarquement — le Radeau des Cimes", fin:"voyage"},
   "voyage":                {titre:"Le voyage des sphères", fin:"amarrage"},
   "amarrage":              {titre:"Amarrage", fin:"spheres-choix"},
-  "cheminement-akasha":    {titre:"Cheminement Akasha", fin:"fin-branche"},
-  "cheminement-noosphere": {titre:"Cheminement Noosphère", fin:"fin-branche"},
+  "cheminement-akasha":    {titre:"Cheminement Akasha", fin:"retour-terre"},
+  "cheminement-noosphere": {titre:"Cheminement Noosphère", fin:"retour-terre"},
   "gaia":                  {titre:"Gaïa — l'avertissement", fin:"fin-branche"},
   "vagabond":              {titre:"Le Vagabond des Nimbes — le Dauphin d'Or", fin:"alix-akasha"},
   "alix-akasha":           {titre:"Alix Moonshine et Léane-Akasha", fin:"panneau-dauphin"},
@@ -609,7 +625,7 @@ document.getElementById("btn-recommencer").addEventListener("click", function(){
 /* ---------- Curseur des sphères ---------- */
 var SPHERES = [
   {nom:"Noosphère", goto:"cheminement-noosphere"},
-  {nom:"Gaïa", goto:"gaia"},
+  {nom:"Gaïa", goto:"retour-terre"},
   {nom:"Akasha", goto:"cheminement-akasha"}
 ];
 var piste = document.getElementById("curseur-piste"), bouton = document.getElementById("curseur-bouton");
