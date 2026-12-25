@@ -64,23 +64,23 @@
   },
   {
    "file": "cheminement-akasha-16x9.mp4",
-   "duration_seconds": 147.0,
-   "size_bytes": 3185684
+   "duration_seconds": 128.8,
+   "size_bytes": 8879404
   },
   {
    "file": "cheminement-akasha-9x16.mp4",
-   "duration_seconds": 147.0,
-   "size_bytes": 3303560
+   "duration_seconds": 128.8,
+   "size_bytes": 9211723
   },
   {
    "file": "cheminement-noosphere-16x9.mp4",
-   "duration_seconds": 137.01,
-   "size_bytes": 1957930
+   "duration_seconds": 118.81,
+   "size_bytes": 4681619
   },
   {
    "file": "cheminement-noosphere-9x16.mp4",
-   "duration_seconds": 137.01,
-   "size_bytes": 2086696
+   "duration_seconds": 118.81,
+   "size_bytes": 5035293
   },
   {
    "file": "conclusion-altur-16x9.mp4",
@@ -116,13 +116,13 @@
   },
   {
    "file": "gaia-16x9.mp4",
-   "duration_seconds": 80.73,
-   "size_bytes": 939915
+   "duration_seconds": 62.53,
+   "size_bytes": 1843743
   },
   {
    "file": "gaia-9x16.mp4",
-   "duration_seconds": 80.73,
-   "size_bytes": 989961
+   "duration_seconds": 62.53,
+   "size_bytes": 1878062
   },
   {
    "file": "ia-pont-16x9.mp4",
@@ -246,5 +246,5 @@
   }
  ],
  "video_count": 48,
- "total_video_size_bytes": 351027118
+ "total_video_size_bytes": 370093216
 }
