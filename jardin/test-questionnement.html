@@ -56,7 +56,7 @@
   <h1>Le questionnement des croyances</h1>
   <p>Un petit voyage en deux temps, pour regarder une de tes croyances en face — et, si tu le souhaites, en faire grandir une autre à sa place.</p>
   <p class="doux"><strong>Premier temps, gratuit et sans clé :</strong> les premières questions du Jardin, affichées simplement par cette page. Aucune intelligence artificielle n'intervient dans ce premier temps.<br>
-  <strong>Deuxième temps, seulement si tu veux continuer :</strong> un guide — une intelligence artificielle — poursuit le questionnement avec toi, grâce à ta propre clé OpenRouter. C'est toi qui paies alors ta consommation, quelques centimes par session. Rien de ce que tu écris n'est conservé : la conversation vit dans cette page, le temps de ta visite.</p>
+  <strong>Deuxième temps, seulement si tu veux continuer :</strong> un guide — une intelligence artificielle — poursuit le questionnement avec toi. Deux voies au choix : un petit pack payé par carte (Stripe, 5 € — ici en mode test, aucun argent réel), sans aucune clé à gérer ; ou ta propre clé OpenRouter, si tu en as déjà une — c'est alors toi qui paies ta consommation, quelques centimes par session. Rien de ce que tu écris n'est conservé : la conversation vit dans cette page, le temps de ta visite.</p>
 
   <!-- ============ ÉTAPE GRATUITE (guidée par la page, sans IA) ============ -->
 
@@ -103,9 +103,11 @@
     <p>Tu peux t'arrêter là : c'est très bien ainsi. Garde le journal de ce premier pas, il t'appartient.</p>
     <div class="rangee">
       <button type="button" class="bouton" id="btn-journal-1">Télécharger mon journal</button>
+      <button type="button" class="bouton" id="btn-pack">Continuer avec un pack — 5 € (Stripe)</button>
       <button type="button" class="bouton-doux" id="btn-montrer-cle">Continuer le questionnement, avec ma clé</button>
     </div>
-    <p class="petit">Continuer, cela veut dire : les questions suivantes de l'examen, les reformulations, puis le versant propre au Jardin — quelle croyance plus vivante faire grandir à la place — avec l'aide d'un guide, une intelligence artificielle. Ce guide a un petit coût, payé par ta propre clé OpenRouter : c'est le principe « apporte ta propre clé ». La page t'explique tout, juste en dessous, avant que tu décides.</p>
+    <p class="message cache" id="msg-stripe"></p>
+    <p class="petit">Continuer, cela veut dire : les questions suivantes de l'examen, les reformulations, puis le versant propre au Jardin — quelle croyance plus vivante faire grandir à la place — avec l'aide d'un guide, une intelligence artificielle. Ce guide a un petit coût, que tu peux payer de deux façons : <strong>le pack par carte</strong> — 5 € chez Stripe (ici, en mode test : aucun argent réel ne bouge), et le guide se débloque tout seul à ton retour sur cette page, sans aucune clé ; ou <strong>ta propre clé OpenRouter</strong> — le principe « apporte ta propre clé », expliqué pas à pas juste en dessous, avant que tu décides.</p>
 
     <div id="zone-cle" class="cache">
       <h2 style="margin-top:18px">Obtenir ta clé, pas à pas</h2>
@@ -172,7 +174,24 @@
    ===================================================================== */
 var URL_RELAIS_ETAPE_GRATUITE = "";
 
+/* =====================================================================
+   VOIE STRIPE (pack payé par carte) :
+   - URL_PACK_STRIPE : le Payment Link Stripe (MODE TEST) du pack 5 €.
+     Après le paiement, Stripe renvoie le joueur sur cette même page
+     avec ?session={CHECKOUT_SESSION_ID} dans l'adresse.
+   - URL_RELAIS_QUESTIONNEMENT : l'adresse du petit relais (Worker
+     Cloudflare, dossier jardin/questionnement-relais/) qui vérifie le
+     paiement auprès de Stripe et parle au guide à la place du joueur.
+     Tant que cette adresse est vide, la voie Stripe est « en
+     préparation » : la page le dit proprement, elle n'envoie personne
+     payer dans le vide.
+   ===================================================================== */
+var URL_PACK_STRIPE = "https://buy.stripe.com/test_8x28wR1Ts26i2DA6yK8so00";
+var URL_RELAIS_QUESTIONNEMENT = "";
+
 var CLE_STOCKAGE = "jardin-test-questionnement-cle";
+var JETON_STOCKAGE = "jardin-test-questionnement-jeton";
+var PARCOURS_STOCKAGE = "jardin-test-questionnement-parcours";
 var MODELE_STOCKAGE = "jardin-test-questionnement-modele";
 var URL_API = "https://openrouter.ai/api/v1/chat/completions";
 var MAX_ECHANGES = 24;
@@ -182,6 +201,8 @@ var historique = [];   /* messages envoyés au modèle (hors système) */
 var journal = [];      /* lignes du journal téléchargeable */
 var nbEchanges = 0;
 var enCours = false;
+var voieRelais = false; /* vrai quand le dialogue passe par le relais (pack Stripe) */
+var jetonRelais = "";   /* jeton d'accès rendu par le relais après paiement vérifié */
 
 var SYSTEME = [
   "Tu es le guide du questionnement du Jardin des Créateurs, un lieu pour regarder ses croyances en face et en faire grandir de nouvelles.",
@@ -356,10 +377,43 @@ function contexteDepart(){
   return lignes.join("\n");
 }
 
+function messageErreurRelais(statut, data){
+  if(data && data.erreur){ return data.erreur; }
+  if(statut === 401){ return "Ton accès au guide n'est plus valable (jeton expiré). Recharge la page depuis le retour de paiement pour le renouveler."; }
+  if(statut === 429){ return "Ce pack a atteint son plafond d'échanges pour cette session. Télécharge ton journal ; tu pourras reprendre un pack si tu le souhaites."; }
+  if(statut === 402){ return "Le paiement n'a pas été confirmé par Stripe. Si tu as bien payé, attends un instant puis recharge la page."; }
+  return "Le relais du questionnement n'a pas pu répondre (erreur " + statut + "). Réessaie dans un instant.";
+}
+
+/* Dialogue via le relais (voie pack Stripe) : aucun message système
+   ici, le relais l'ajoute lui-même ; le jeton se renouvelle à chaque
+   réponse et remplace l'ancien. */
+function appelerRelais(messages, rappel){
+  fetch(URL_RELAIS_QUESTIONNEMENT + "/dialogue", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jeton: jetonRelais, messages: messages })
+  }).then(function(rep){
+    return rep.json().then(function(data){ return { ok: rep.ok, statut: rep.status, data: data }; }).catch(function(){ return { ok: rep.ok, statut: rep.status, data: null }; });
+  }).then(function(res){
+    if(!res.ok){ rappel(new Error(messageErreurRelais(res.statut, res.data)), null); return; }
+    if(res.data && res.data.jeton){
+      jetonRelais = res.data.jeton;
+      try { sessionStorage.setItem(JETON_STOCKAGE, jetonRelais); } catch(e){}
+    }
+    var texte = (res.data && res.data.reponse) ? String(res.data.reponse) : "";
+    if(!texte){ rappel(new Error("Le guide a répondu vide. Réessaie dans un instant."), null); return; }
+    rappel(null, texte);
+  }).catch(function(){
+    rappel(new Error("Impossible de joindre le relais du questionnement. Vérifie ta connexion internet, puis réessaie."), null);
+  });
+}
+
 function appelerGuide(messages, rappel){
+  if(voieRelais){ appelerRelais(messages, rappel); return; }
   var cle = cleActuelle();
   var modele = el("champ-modele").value;
-  var corps = { model: modele, messages: messages, temperature: 0.6, max_tokens: 500 };
+  var corps = { model: modele, messages: [{ role: "system", content: SYSTEME }].concat(messages), temperature: 0.6, max_tokens: 500 };
   fetch(URL_API, {
     method: "POST",
     headers: {
@@ -404,7 +458,7 @@ function demarrerContinuation(){
   el("btn-demarrer").disabled = true;
   var attente = ajouterMessage("guide", "…");
   attente.classList.add("attente");
-  var premier = [{ role: "system", content: SYSTEME }, { role: "user", content: contexteDepart() }];
+  var premier = [{ role: "user", content: contexteDepart() }];
   appelerGuide(premier, function(err, texte){
     attente.remove();
     if(err){ erreurSur(null, "err-dialogue", err.message); el("btn-demarrer").disabled = false; return; }
@@ -434,7 +488,7 @@ function envoyerMessage(){
   el("btn-envoyer").disabled = true;
   var attente = ajouterMessage("guide", "…");
   attente.classList.add("attente");
-  var messages = [{ role: "system", content: SYSTEME }].concat(historique);
+  var messages = historique.slice();
   appelerGuide(messages, function(err, texte){
     attente.remove();
     enCours = false;
@@ -456,9 +510,95 @@ function attacherDialogue(){
   el("btn-journal-2").addEventListener("click", telechargerJournal);
 }
 
+/* ---------- Voie Stripe : pack payé par carte ---------- */
+
+function messageStripe(texte, estErreur){
+  var e = el("msg-stripe");
+  e.textContent = texte || "";
+  e.className = "message " + (estErreur ? "erreur" : "info");
+  if(texte){ montrer("msg-stripe"); } else { cacher("msg-stripe"); }
+}
+
+function attacherPack(){
+  el("btn-pack").addEventListener("click", function(){
+    if(!URL_RELAIS_QUESTIONNEMENT){
+      messageStripe("La voie Stripe est en préparation : le paiement de test existe déjà, mais le petit relais qui débloque le guide après le paiement n'est pas encore branché. En attendant, la voie « avec ma clé » ci-dessous fonctionne — et tu peux aussi t'arrêter ici et télécharger ton journal, c'est très bien ainsi.", false);
+      return;
+    }
+    /* Garder le parcours dans cet onglet : Stripe fait quitter la page,
+       il faudra retrouver l'étape gratuite au retour. */
+    try { sessionStorage.setItem(PARCOURS_STOCKAGE, JSON.stringify(parcours)); } catch(e){}
+    window.location.href = URL_PACK_STRIPE;
+  });
+}
+
+function restaurerParcours(){
+  try {
+    var brut = sessionStorage.getItem(PARCOURS_STOCKAGE);
+    if(!brut){ return; }
+    var p = JSON.parse(brut);
+    if(p && typeof p.croyance === "string" && p.croyance){
+      parcours = { sphere: p.sphere || "", intention: p.intention || "", croyance: p.croyance, reponse1: p.reponse1 || "" };
+    }
+  } catch(e){}
+}
+
+function demarrerContinuationRelais(){
+  voieRelais = true;
+  erreurSur(null, "err-dialogue", "");
+  montrer("zone-dialogue");
+  el("btn-pack").disabled = true;
+  var attente = ajouterMessage("guide", "…");
+  attente.classList.add("attente");
+  appelerGuide([{ role: "user", content: contexteDepart() }], function(err, texte){
+    attente.remove();
+    if(err){ erreurSur(null, "err-dialogue", err.message); return; }
+    historique = [{ role: "user", content: contexteDepart() }, { role: "assistant", content: texte }];
+    nbEchanges = 1;
+    ajouterMessage("guide", texte);
+    journaliser("Le guide : " + texte);
+    el("zone-dialogue").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+/* Au retour de Stripe, l'adresse contient ?session=… : on fait vérifier
+   le paiement par le relais, qui rend un jeton et débloque le dialogue. */
+function retourStripe(){
+  var session = null;
+  try { session = new URLSearchParams(window.location.search).get("session"); } catch(e){ session = null; }
+  if(!session){ return; }
+  restaurerParcours();
+  montrer("panneau-suite");
+  if(!URL_RELAIS_QUESTIONNEMENT){
+    messageStripe("Tu reviens d'un paiement Stripe, mais la voie Stripe est encore en préparation : le relais qui vérifie le paiement n'est pas branché, donc le guide ne peut pas encore se débloquer par cette voie. Aucun argent réel n'a bougé (mode test). La voie « avec ma clé » ci-dessous fonctionne déjà.", true);
+    return;
+  }
+  messageStripe("Paiement reçu — un instant, je vérifie auprès de Stripe…", false);
+  fetch(URL_RELAIS_QUESTIONNEMENT + "/verifier", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: session })
+  }).then(function(rep){
+    return rep.json().then(function(data){ return { ok: rep.ok, statut: rep.status, data: data }; }).catch(function(){ return { ok: rep.ok, statut: rep.status, data: null }; });
+  }).then(function(res){
+    if(!res.ok || !res.data || !res.data.jeton){
+      messageStripe(messageErreurRelais(res.statut, res.data), true);
+      return;
+    }
+    jetonRelais = res.data.jeton;
+    try { sessionStorage.setItem(JETON_STOCKAGE, jetonRelais); } catch(e){}
+    messageStripe("Paiement confirmé — le guide est débloqué, sans aucune clé. La suite du questionnement commence juste en dessous.", false);
+    demarrerContinuationRelais();
+  }).catch(function(){
+    messageStripe("Impossible de joindre le relais pour vérifier le paiement. Vérifie ta connexion internet, puis recharge cette page (l'adresse contient ta session, rien n'est perdu).", true);
+  });
+}
+
 attacherEtapeGratuite();
 attacherCle();
 attacherDialogue();
+attacherPack();
+retourStripe();
 </script>
 </body>
 </html>
