@@ -20,9 +20,35 @@ serveur. Rien n'est stocké : ni les conversations, ni les paiements
    `CLE_OPENROUTER` est présente, sinon Mistral direct via `CLE_API`)
    avec le même prompt système que la voie « propre clé », et rend la
    réponse avec un jeton renouvelé.
-4. `GET /sante` dit quels secrets sont présents (présence seulement).
+4. `GET /sante` dit quels secrets sont présents (présence seulement),
+   et si l'étape gratuite est en place (`"gratuit":true`).
 
 Le CORS est limité à `https://alturforge.github.io`.
+
+## L'étape gratuite (la première question, pour tout le monde)
+
+`POST /gratuit` sert le dialogue de la **première question** du
+questionnement (« Qu'est-ce qui te fait dire qu'elle est vraie ? »),
+gratuitement, sans clé joueur et sans paiement :
+
+- Le modèle est appelé via **Cloudflare Workers AI** (binding `AI`,
+  déclaré dans `wrangler.toml`) : modèle fixe du catalogue,
+  `@cf/mistralai/mistral-small-3.1-24b-instruct` (Mistral Small 3.1
+  24B, français natif) — pas de routeur, pas de secret.
+- La page envoie à chaque appel la sphère choisie (Noosphère, Akasha
+  ou Gaïa), l'intention et la croyance ; le prompt système colore la
+  première question selon la sphère, dans l'esprit des trois discours
+  des capitaines. Le dialogue s'arrête à cette première question : la
+  suite du questionnement passe par les voies ci-dessus.
+- Plafond souple : **6 échanges**, puis le guide conclut et invite à
+  télécharger le journal et à continuer plus tard. Réponses courtes
+  (220 tokens maximum). Rien n'est stocké.
+- Garde-fou dur : le quota gratuit de Workers AI, **10 000 neurones
+  par jour** pour tout le compte. Au-delà, le service s'arrête
+  jusqu'au lendemain — aucune facture possible sur le plan gratuit.
+- Si le binding `AI` est absent, la route répond 503 et la page de
+  test retombe proprement sur ses questions simples, affichées par la
+  page elle-même.
 
 ## Objets Stripe (mode TEST uniquement)
 
@@ -61,3 +87,8 @@ Liseur chinois) :
 
 Vérification après déploiement : ouvrir `<adresse du Worker>/sante` —
 la réponse doit afficher `"ok":true` et les quatre présences attendues.
+
+**L'étape gratuite ne demande aucun geste dans le tableau de bord** :
+le binding Workers AI est déclaré dans `wrangler.toml` (`[ai]`), donc
+le redéploiement Git du Worker suffit à l'activer. `/sante` affiche
+alors `"gratuit":true`, indépendamment des secrets Stripe ci-dessus.

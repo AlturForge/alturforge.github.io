@@ -5,3 +5,9 @@
 name = "relais-questionnement"
 main = "relais-questionnement.js"
 compatibility_date = "2024-11-01"
+
+# Étape gratuite du questionnement (POST /gratuit) : le dialogue de la
+# première question est servi par Cloudflare Workers AI, dans le quota
+# gratuit du compte (10 000 neurones/jour). Aucun secret requis.
+[ai]
+binding = "AI"
