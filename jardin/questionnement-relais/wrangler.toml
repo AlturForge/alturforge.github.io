@@ -1,0 +1,7 @@
+# Relais du questionnement — Jardin des Créateurs
+# Worker Cloudflare déployé depuis ce dossier.
+# Les secrets (STRIPE_CLE_TEST, SECRET_JETON, CLE_OPENROUTER ou CLE_API)
+# se règlent dans le tableau de bord Cloudflare, jamais dans ce fichier.
+name = "relais-questionnement"
+main = "relais-questionnement.js"
+compatibility_date = "2024-11-01"
