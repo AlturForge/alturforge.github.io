@@ -55,10 +55,10 @@
 
   <h1>Le questionnement des croyances</h1>
   <p>Un petit voyage en deux temps, pour regarder une de tes croyances en face — et, si tu le souhaites, en faire grandir une autre à sa place.</p>
-  <p class="doux"><strong>Premier temps, gratuit et sans clé :</strong> les premières questions du Jardin, affichées simplement par cette page. Aucune intelligence artificielle n'intervient dans ce premier temps.<br>
+  <p class="doux"><strong>Premier temps, gratuit et sans clé :</strong> la première question du Jardin, accompagnée par un guide — une intelligence artificielle offerte par le Jardin, qui te la pose et t'écoute en quelques échanges, colorés par la sphère que tu choisis. Pas de compte, pas de clé, rien de conservé.<br>
   <strong>Deuxième temps, seulement si tu veux continuer :</strong> un guide — une intelligence artificielle — poursuit le questionnement avec toi. Deux voies au choix : un petit pack payé par carte (Stripe, 5 € — ici en mode test, aucun argent réel), sans aucune clé à gérer ; ou ta propre clé OpenRouter, si tu en as déjà une — c'est alors toi qui paies ta consommation, quelques centimes par session. Rien de ce que tu écris n'est conservé : la conversation vit dans cette page, le temps de ta visite.</p>
 
-  <!-- ============ ÉTAPE GRATUITE (guidée par la page, sans IA) ============ -->
+  <!-- ============ ÉTAPE GRATUITE (première question, guide offert via le relais ; repli simple si injoignable) ============ -->
 
   <section class="carte" id="etape-intention">
     <span class="etape-num">Étape gratuite · 1 sur 3</span>
@@ -90,10 +90,27 @@
     <h2>La première question</h2>
     <p>Voici la première question du questionnement du Jardin :</p>
     <p><strong>Qu'est-ce qui te fait dire qu'elle est vraie ?</strong></p>
-    <label for="champ-reponse1">Ta réponse</label>
-    <textarea id="champ-reponse1" placeholder="Ce qui, dans ta vie, semble la confirmer…"></textarea>
-    <button type="button" class="bouton" id="btn-reponse1">J'ai répondu</button>
-    <p class="message erreur cache" id="err-reponse1"></p>
+
+    <div id="zone-gratuit-ia" class="cache">
+      <p class="petit">Pour cette étape offerte, un guide — une intelligence artificielle — t'accompagne sur cette seule question, en quelques échanges, dans la couleur de ta sphère. Il pose les questions et reformule ; il ne juge pas et ne donne pas de conseils. La conversation n'est enregistrée nulle part ; elle disparaît quand tu fermes cette page.</p>
+      <div id="fil-gratuit"></div>
+      <p class="message erreur cache" id="err-gratuit"></p>
+      <div id="saisie-gratuit">
+        <label for="champ-message-gratuit">Ta réponse</label>
+        <textarea id="champ-message-gratuit" placeholder="Écris ta réponse, puis envoie…"></textarea>
+        <div class="rangee">
+          <button type="button" class="bouton" id="btn-envoyer-gratuit">Envoyer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="zone-gratuit-simple" class="cache">
+      <p class="message info cache" id="info-gratuit"></p>
+      <label for="champ-reponse1">Ta réponse</label>
+      <textarea id="champ-reponse1" placeholder="Ce qui, dans ta vie, semble la confirmer…"></textarea>
+      <button type="button" class="bouton" id="btn-reponse1">J'ai répondu</button>
+      <p class="message erreur cache" id="err-reponse1"></p>
+    </div>
   </section>
 
   <!-- ============ CONTINUATION : arrêt doux ou BYOK ============ -->
@@ -164,15 +181,16 @@
 <script>
 "use strict";
 /* =====================================================================
-   BRANCHEMENT FUTUR (ne rien déployer pour l'instant) :
-   l'étape gratuite ci-dessus est aujourd'hui guidée par la page elle-même
-   (questions fixes du Jardin, aucun appel réseau). Pour la rendre un jour
-   « intelligente » sans clé joueur, on pourra brancher ici l'adresse d'un
-   relais (par ex. un Worker Cloudflare utilisant son quota gratuit) :
-   const URL_RELAIS_ETAPE_GRATUITE = "https://…workers.dev";
-   Tant que cette adresse est vide, l'étape gratuite reste 100 % locale.
+   ÉTAPE GRATUITE BRANCHÉE SUR LE RELAIS (depuis le 2026-12-27) :
+   la première question est accompagnée par un guide — une intelligence
+   artificielle — servi par le relais du questionnement (Worker
+   Cloudflare, route POST /gratuit, modèle Workers AI dans son quota
+   gratuit). Aucune clé joueur, aucun compte, rien n'est conservé.
+   Si le relais est injoignable, la page retombe proprement sur ses
+   questions simples, affichées par la page elle-même, et le dit.
+   (Mettre cette adresse à "" rendrait l'étape gratuite 100 % locale.)
    ===================================================================== */
-var URL_RELAIS_ETAPE_GRATUITE = "";
+var URL_RELAIS_ETAPE_GRATUITE = "https://relais-questionnement.alainprior.workers.dev/gratuit";
 
 /* =====================================================================
    VOIE STRIPE (pack payé par carte) :
@@ -203,6 +221,12 @@ var nbEchanges = 0;
 var enCours = false;
 var voieRelais = false; /* vrai quand le dialogue passe par le relais (pack Stripe) */
 var jetonRelais = "";   /* jeton d'accès rendu par le relais après paiement vérifié */
+var historiqueGratuit = []; /* dialogue de l'étape gratuite (avec le guide offert) */
+var journalGratuit = [];    /* lignes du journal pour l'étape gratuite en mode IA */
+var gratuitIA = false;      /* vrai quand l'étape gratuite passe par le relais */
+var gratuitLance = false;   /* l'étape 3 a été lancée (IA ou repli simple) */
+var gratuitTermine = false; /* le relais a clos l'étape gratuite */
+var enCoursGratuit = false; /* un appel au relais gratuit est en vol */
 
 var SYSTEME = [
   "Tu es le guide du questionnement du Jardin des Créateurs, un lieu pour regarder ses croyances en face et en faire grandir de nouvelles.",
@@ -245,12 +269,21 @@ function telechargerJournal(){
   lignes.push("Le Jardin des Créateurs — Journal de questionnement");
   lignes.push("Date : " + new Date().toLocaleString("fr-FR"));
   lignes.push("");
-  lignes.push("— Étape gratuite (questions du Jardin, sans intelligence artificielle) —");
-  lignes.push("Sphère choisie : " + (parcours.sphere || "—"));
-  lignes.push("Pourquoi je veux travailler sur cette croyance : " + (parcours.intention || "—"));
-  lignes.push("Je crois que " + (parcours.croyance || "—"));
-  lignes.push("Première question — Qu'est-ce qui te fait dire qu'elle est vraie ?");
-  lignes.push("Ma réponse : " + (parcours.reponse1 || "—"));
+  if(journalGratuit.length){
+    lignes.push("— Étape gratuite (première question, accompagnée par le guide offert — une intelligence artificielle) —");
+    lignes.push("Sphère choisie : " + (parcours.sphere || "—"));
+    lignes.push("Pourquoi je veux travailler sur cette croyance : " + (parcours.intention || "—"));
+    lignes.push("Je crois que " + (parcours.croyance || "—"));
+    lignes.push("Première question — Qu'est-ce qui te fait dire qu'elle est vraie ?");
+    lignes = lignes.concat(journalGratuit);
+  } else {
+    lignes.push("— Étape gratuite (questions du Jardin, sans intelligence artificielle) —");
+    lignes.push("Sphère choisie : " + (parcours.sphere || "—"));
+    lignes.push("Pourquoi je veux travailler sur cette croyance : " + (parcours.intention || "—"));
+    lignes.push("Je crois que " + (parcours.croyance || "—"));
+    lignes.push("Première question — Qu'est-ce qui te fait dire qu'elle est vraie ?");
+    lignes.push("Ma réponse : " + (parcours.reponse1 || "—"));
+  }
   if(journal.length){
     lignes.push("");
     lignes.push("— Suite du questionnement (avec le guide, intelligence artificielle) —");
@@ -299,6 +332,7 @@ function attacherEtapeGratuite(){
     erreurSur(null, "err-croyance", "");
     parcours.croyance = v;
     el("etape-premiere-question").classList.remove("verrouillee");
+    lancerEtapeGratuite();
     el("etape-premiere-question").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   el("btn-reponse1").addEventListener("click", function(){
@@ -306,14 +340,140 @@ function attacherEtapeGratuite(){
     if(!v){ erreurSur(null, "err-reponse1", "Réponds avec tes mots — même deux ou trois lignes."); return; }
     erreurSur(null, "err-reponse1", "");
     parcours.reponse1 = v;
-    montrer("panneau-suite");
-    el("panneau-suite").scrollIntoView({ behavior: "smooth", block: "start" });
+    finEtapeGratuite();
   });
   el("btn-journal-1").addEventListener("click", telechargerJournal);
   el("btn-montrer-cle").addEventListener("click", function(){
     montrer("zone-cle");
     el("zone-cle").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+}
+
+/* ---------- Étape gratuite : dialogue avec le guide offert (relais) ---------- */
+
+function finEtapeGratuite(){
+  montrer("panneau-suite");
+  el("panneau-suite").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function ajouterMessageGratuit(qui, texte){
+  var div = document.createElement("div");
+  div.className = "message " + (qui === "moi" ? "moi" : "guide");
+  var entete = document.createElement("span");
+  entete.className = "qui";
+  entete.textContent = (qui === "moi") ? "Toi" : "Le guide";
+  div.appendChild(entete);
+  div.appendChild(document.createTextNode(texte));
+  el("fil-gratuit").appendChild(div);
+  div.scrollIntoView({ behavior: "smooth", block: "end" });
+  return div;
+}
+
+/* Repli propre : le relais gratuit est injoignable → on revient aux
+   questions simples de la page, en le disant clairement (aucun échec
+   silencieux). */
+function repliGratuitSimple(){
+  gratuitIA = false;
+  cacher("zone-gratuit-ia");
+  var info = el("info-gratuit");
+  info.textContent = "Le guide offert n'a pas pu être joint pour le moment (le petit relais du Jardin ne répond pas). Voici donc la première question dans sa forme simple, comme la page la posait avant : réponds-y avec tes mots, puis garde ton journal.";
+  montrer("info-gratuit");
+  montrer("zone-gratuit-simple");
+}
+
+function appelerGratuit(messages, rappel){
+  fetch(URL_RELAIS_ETAPE_GRATUITE, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sphere: parcours.sphere, intention: parcours.intention, croyance: parcours.croyance, messages: messages })
+  }).then(function(rep){
+    return rep.json().then(function(data){ return { ok: rep.ok, statut: rep.status, data: data }; }).catch(function(){ return { ok: rep.ok, statut: rep.status, data: null }; });
+  }).then(function(res){
+    if(!res.ok || !res.data || !res.data.reponse){
+      var msg = (res.data && res.data.erreur) ? res.data.erreur : "Le guide offert n'a pas pu répondre (erreur " + res.statut + ").";
+      rappel(new Error(msg), null);
+      return;
+    }
+    rappel(null, res.data);
+  }).catch(function(){
+    rappel(new Error("Impossible de joindre le relais du questionnement. Vérifie ta connexion internet."), null);
+  });
+}
+
+/* Ouverture de l'étape 3 : si le relais est branché, le guide pose la
+   première question ; sinon — ou s'il ne répond pas — repli simple. */
+function lancerEtapeGratuite(){
+  if(gratuitLance){ return; }
+  gratuitLance = true;
+  if(!URL_RELAIS_ETAPE_GRATUITE){
+    montrer("zone-gratuit-simple");
+    return;
+  }
+  montrer("zone-gratuit-ia");
+  var attente = ajouterMessageGratuit("guide", "…");
+  attente.classList.add("attente");
+  enCoursGratuit = true;
+  el("btn-envoyer-gratuit").disabled = true;
+  appelerGratuit([], function(err, data){
+    attente.remove();
+    enCoursGratuit = false;
+    el("btn-envoyer-gratuit").disabled = false;
+    if(err){
+      /* Échec dès l'ouverture : repli simple, sans rien perdre. */
+      el("fil-gratuit").innerHTML = "";
+      repliGratuitSimple();
+      return;
+    }
+    gratuitIA = true;
+    historiqueGratuit = [{ role: "assistant", content: data.reponse }];
+    ajouterMessageGratuit("guide", data.reponse);
+    journalGratuit.push("Le guide : " + data.reponse);
+    if(data.termine){ cloreGratuit(); }
+  });
+}
+
+function cloreGratuit(){
+  gratuitTermine = true;
+  cacher("saisie-gratuit");
+  setTimeout(finEtapeGratuite, 900);
+}
+
+function envoyerGratuit(){
+  if(enCoursGratuit || gratuitTermine){ return; }
+  var champ = el("champ-message-gratuit");
+  var v = champ.value.trim();
+  if(!v){ return; }
+  erreurSur(null, "err-gratuit", "");
+  champ.value = "";
+  var bulle = ajouterMessageGratuit("moi", v);
+  journalGratuit.push("Toi : " + v);
+  if(!parcours.reponse1){ parcours.reponse1 = v; }
+  historiqueGratuit.push({ role: "user", content: v });
+  enCoursGratuit = true;
+  el("btn-envoyer-gratuit").disabled = true;
+  var attente = ajouterMessageGratuit("guide", "…");
+  attente.classList.add("attente");
+  appelerGratuit(historiqueGratuit.slice(), function(err, data){
+    attente.remove();
+    enCoursGratuit = false;
+    el("btn-envoyer-gratuit").disabled = false;
+    if(err){
+      bulle.remove();
+      historiqueGratuit.pop();
+      journalGratuit.pop();
+      champ.value = v;
+      erreurSur(null, "err-gratuit", err.message + " Ta réponse n'a pas été envoyée — elle est revenue dans le champ, tu peux la renvoyer.");
+      return;
+    }
+    historiqueGratuit.push({ role: "assistant", content: data.reponse });
+    ajouterMessageGratuit("guide", data.reponse);
+    journalGratuit.push("Le guide : " + data.reponse);
+    if(data.termine){ cloreGratuit(); }
+  });
+}
+
+function attacherGratuit(){
+  el("btn-envoyer-gratuit").addEventListener("click", envoyerGratuit);
 }
 
 /* ---------- Clé et modèle ---------- */
@@ -373,7 +533,11 @@ function contexteDepart(){
   lignes.push("Mon intention : " + (parcours.intention || "—"));
   lignes.push("Ma croyance : « Je crois que " + (parcours.croyance || "—") + " »");
   lignes.push("À la première question (« Qu'est-ce qui te fait dire qu'elle est vraie ? »), j'ai répondu : " + (parcours.reponse1 || "—"));
-  lignes.push("Continue le questionnement à partir de là, comme prévu dans ton chemin.");
+  if(gratuitIA){
+    lignes.push("L'étape gratuite, avec le guide offert, a déjà exploré cette première question en quelques échanges. Continue le questionnement à partir de là, comme prévu dans ton chemin, sans me reposer cette première question.");
+  } else {
+    lignes.push("Continue le questionnement à partir de là, comme prévu dans ton chemin.");
+  }
   return lignes.join("\n");
 }
 
@@ -595,6 +759,7 @@ function retourStripe(){
 }
 
 attacherEtapeGratuite();
+attacherGratuit();
 attacherCle();
 attacherDialogue();
 attacherPack();
