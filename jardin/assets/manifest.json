@@ -14,13 +14,13 @@
   },
   {
    "file": "albatur-16x9.mp4",
-   "duration_seconds": 613.196,
-   "size_bytes": 10891279
+   "duration_seconds": 494.93,
+   "size_bytes": 7339517
   },
   {
    "file": "albatur-9x16.mp4",
-   "duration_seconds": 613.196,
-   "size_bytes": 14171430
+   "duration_seconds": 494.93,
+   "size_bytes": 7566554
   },
   {
    "file": "albatur-leane-16x9.mp4",
@@ -226,13 +226,13 @@
   },
   {
    "file": "voyage-16x9.mp4",
-   "duration_seconds": 169.643,
-   "size_bytes": 6466723
+   "duration_seconds": 178.8,
+   "size_bytes": 13775366
   },
   {
    "file": "voyage-9x16.mp4",
-   "duration_seconds": 169.643,
-   "size_bytes": 4628386
+   "duration_seconds": 178.8,
+   "size_bytes": 8474525
   },
   {
    "file": "epistemologie-16x9.mp4",
@@ -246,5 +246,5 @@
   }
  ],
  "video_count": 48,
- "total_video_size_bytes": 370093216
+ "total_video_size_bytes": 371091360
 }
