@@ -108,6 +108,21 @@
     color:var(--creme);font-family:inherit;font-size:1rem;padding:12px;resize:vertical;
   }
   .note{color:var(--creme-doux);font-size:.9rem;font-style:italic}
+  /* Questionnement : la question gratuite (installée le 2026-12-28) */
+  .q-verrouillee{opacity:.45}
+  .q-cache{display:none !important}
+  .q-etape{display:inline-block;background:var(--or);color:#241708;border-radius:999px;padding:1px 10px;font-size:.8rem;margin-bottom:6px}
+  .q-sphere-desc{text-align:center;color:var(--creme-doux);font-style:italic;min-height:1.6em;margin-top:2px}
+  .q-message{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.98rem;white-space:pre-wrap;word-wrap:break-word;text-align:left}
+  .q-message.guide{background:rgba(18,11,4,.7);border:1px solid var(--bord)}
+  .q-message.moi{background:rgba(46,120,60,.35);border:1px solid rgba(127,201,127,.4)}
+  .q-message.erreur{background:rgba(90,42,10,.55);border:1px solid #f0a35e;color:#ffd9ae}
+  .q-message.info{background:transparent;border:1px dashed var(--bord);color:var(--creme-doux);font-size:.9rem}
+  .q-qui{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--or);display:block;margin-bottom:3px}
+  .q-message.moi .q-qui{color:#bfe3ae}
+  .q-champ{width:100%;font-family:inherit;font-size:1rem;background:rgba(18,11,4,.7);color:var(--creme);border:1px solid var(--bord);border-radius:10px;padding:10px;margin:6px 0}
+  .q-attente{color:var(--creme-doux);font-style:italic}
+  #ecran-questionnement label{display:block;margin-top:10px;color:var(--creme-doux)}
   /* Barre d'outils déplacée sous l'écran (refonte première page, 2026-12-23) */
   .outils-bas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
   /* Accueil : mot d'accueil, logos des Zones en grand, lien explications */
@@ -198,6 +213,9 @@
       <p class="sphere-choisie" id="sphere-choisie">Gaïa</p>
       <div class="rang"><button class="principal" id="btn-sphere-go" type="button">Embarquer vers cette sphère</button></div>
     </div>
+    <div class="rang" style="margin-top:20px">
+      <button class="principal" data-goto="questionnement">❓ Poser ta question — le questionnement du Jardin</button>
+    </div>
     <div class="rang" style="margin-top:26px">
       <button class="zone" data-goto="matrix-chaine">Matrix Zone</button>
       <button class="zone" data-entree="ia">IA Zone</button>
@@ -206,6 +224,77 @@
       <button class="zone" data-entree="religion">Religion Zone</button>
       <button class="zone" data-entree="ta-creation">Ta Création</button>
     </div>
+    <div class="rang"><button data-goto="sas-choix">↩ Salle d'embarquement</button></div>
+  </section>
+
+  <!-- ============ QUESTIONNEMENT : LA QUESTION GRATUITE (installée le 2026-12-28) ============ -->
+  <section class="ecran" id="ecran-questionnement">
+    <h1 class="titre-ecran">Le questionnement des croyances</h1>
+    <p class="sous-titre">Une seule question, la première du Jardin, pour regarder une de tes croyances en face. Un guide — une intelligence artificielle offerte par le Jardin — te la pose et t'écoute en quelques échanges. Gratuit, sans compte, sans clé ; la conversation n'est enregistrée nulle part, elle disparaît quand tu quittes cette page.</p>
+
+    <div class="carte" id="q-etape-intention">
+      <span class="q-etape">Étape 1 sur 3</span>
+      <h2>D'abord, l'intention</h2>
+      <p>Dans le Jardin, la première question n'est pas « qu'est-ce que je crois ? » mais « pourquoi est-ce que je veux travailler sur cette croyance ? ». Fais glisser le curseur doré vers la sphère qui lui ressemble le plus :</p>
+      <div class="curseur-boite">
+        <div class="curseur-piste" id="q-curseur-piste">
+          <button class="curseur-bouton" id="q-curseur-bouton" type="button" aria-label="Curseur de choix des sphères"></button>
+        </div>
+        <div class="curseur-noms"><b>Noosphère</b><span>Gaïa</span><b>Akasha</b></div>
+        <p class="sphere-choisie" id="q-sphere-choisie">Gaïa</p>
+        <p class="q-sphere-desc" id="q-sphere-desc"></p>
+      </div>
+      <label for="q-champ-intention">Pourquoi veux-tu travailler sur cette croyance ?</label>
+      <textarea id="q-champ-intention" placeholder="En une phrase ou deux, avec tes mots…"></textarea>
+      <div class="rang"><button type="button" class="principal" id="q-btn-intention">Continuer</button></div>
+      <p class="q-message erreur q-cache" id="q-err-intention"></p>
+    </div>
+
+    <div class="carte q-verrouillee" id="q-etape-croyance">
+      <span class="q-etape">Étape 2 sur 3</span>
+      <h2>La croyance, en une phrase</h2>
+      <p>Formule-la nettement, à la première personne. Si elle est floue, resserre-la jusqu'à ce qu'elle tienne en une phrase simple — c'est elle que nous allons regarder ensemble.</p>
+      <label for="q-champ-croyance">Je crois que…</label>
+      <input type="text" class="q-champ" id="q-champ-croyance" placeholder="… (écris la suite de la phrase)">
+      <div class="rang"><button type="button" class="principal" id="q-btn-croyance">C'est ma croyance</button></div>
+      <p class="q-message erreur q-cache" id="q-err-croyance"></p>
+    </div>
+
+    <div class="carte q-verrouillee" id="q-etape-question">
+      <span class="q-etape">Étape 3 sur 3</span>
+      <h2>La première question</h2>
+      <p>Voici la première question du questionnement du Jardin :</p>
+      <p><strong>Qu'est-ce qui te fait dire qu'elle est vraie ?</strong></p>
+      <div id="q-zone-ia" class="q-cache">
+        <p class="note">Le guide t'accompagne sur cette seule question, en quelques échanges, dans la couleur de ta sphère. Il pose les questions et reformule ; il ne juge pas et ne donne pas de conseils.</p>
+        <div id="q-fil"></div>
+        <p class="q-message erreur q-cache" id="q-err-dialogue"></p>
+        <div id="q-saisie">
+          <label for="q-champ-message">Ta réponse</label>
+          <textarea id="q-champ-message" placeholder="Écris ta réponse, puis envoie…"></textarea>
+          <div class="rang"><button type="button" class="principal" id="q-btn-envoyer">Envoyer</button></div>
+        </div>
+      </div>
+      <div id="q-zone-simple" class="q-cache">
+        <p class="q-message info q-cache" id="q-info-simple"></p>
+        <label for="q-champ-reponse1">Ta réponse</label>
+        <textarea id="q-champ-reponse1" placeholder="Ce qui, dans ta vie, semble la confirmer…"></textarea>
+        <div class="rang"><button type="button" class="principal" id="q-btn-reponse1">J'ai répondu</button></div>
+        <p class="q-message erreur q-cache" id="q-err-reponse1"></p>
+      </div>
+    </div>
+
+    <div class="carte q-cache" id="q-panneau-fin">
+      <h2>Tu as fait la première question</h2>
+      <p>Tu as regardé ta croyance en face, à travers cette première question. Garde le journal de ce premier pas, il t'appartient — il n'existe que sur ton appareil.</p>
+      <p><strong>Retour au réel.</strong> Un écran ne remplace pas une présence. Si ce questionnement remue quelque chose de profond, le Jardin te propose de le poursuivre avec une vraie personne.</p>
+      <div class="rang colonne">
+        <button type="button" class="principal" id="q-btn-journal">Télécharger mon journal</button>
+        <a class="btn" href="https://sat-centre.ch/videos/" target="_blank" rel="noopener">Retour au réel — une vraie consultation</a>
+        <button type="button" data-goto="sas-choix">↩ Retour à la salle d'embarquement</button>
+      </div>
+    </div>
+
     <div class="rang"><button data-goto="sas-choix">↩ Salle d'embarquement</button></div>
   </section>
 
@@ -232,6 +321,7 @@
       <button class="zone" data-entree="origine">Origine Zone</button>
       <button class="zone" data-entree="religion">Religion Zone</button>
       <button class="zone" data-entree="ta-creation">Ta Création</button>
+      <button class="principal" data-goto="questionnement">❓ Poser ta question</button>
       <button data-goto="spheres-choix">Les sphères</button>
     </div>
     <div class="rang"><button data-goto="sas-choix">↩ Salle d'embarquement</button></div>
@@ -254,6 +344,7 @@
       <img class="fond" id="poste-arrivee-img" src="assets/img/cockpit-large.jpg" alt="Le poste de pilotage de l'Arcatur">
     </div>
     <div class="rang"><button class="principal" id="btn-poste-avancer" type="button">Avancer</button></div>
+    <div class="rang"><button data-goto="questionnement">❓ Poser ta question — le questionnement du Jardin</button></div>
   </section>
 
   <!-- ============ POSTE DE PILOTAGE : PANNEAU ============ -->
@@ -596,6 +687,7 @@ function aller(id){
     suite.onclick = function(){ avancer(id); };
   }
   if(id === "poste-arrivee") majPosteArrivee();
+  if(id === "questionnement") qMajCurseur();
   if(id === "entree-zone" && etat.entree && ENTREES[etat.entree]){
     document.getElementById("entree-img").src = ENTREES[etat.entree].img;
     document.getElementById("btn-entree-go").textContent = "Entrer — " + ENTREES[etat.entree].nom;
@@ -728,6 +820,210 @@ document.getElementById("btn-journal").addEventListener("click", function(){
   a.href = URL.createObjectURL(blob); a.download = "journal-de-bord-jardin.txt"; a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 });
+
+/* ---------- Questionnement : la question gratuite (relais /gratuit) ---------- */
+/* Une seule question, accompagnée par le guide offert (une intelligence
+   artificielle, servie par le relais du Jardin via Workers AI). Aucune clé,
+   aucun compte, rien de conservé. Si le relais est injoignable, repli propre
+   sur la forme simple de la question, posée par la page elle-même. */
+var Q_URL_GRATUIT = "https://relais-questionnement.alainprior.workers.dev/gratuit";
+var Q_SPHERES = [
+  {nom:"Noosphère", desc:"Une croyance à créer, pour ouvrir ton avenir."},
+  {nom:"Gaïa", desc:"Une croyance qui engage les autres, l'humanité, le vivant."},
+  {nom:"Akasha", desc:"Une croyance ancienne, engrammée, qui te vient de loin."}
+];
+var qParcours = {sphere:"", intention:"", croyance:"", reponse1:""};
+var qHistorique = [];
+var qJournal = [];
+var qIA = false, qLance = false, qTermine = false, qEnCours = false;
+
+function qEl(id){ return document.getElementById(id); }
+function qMontrer(id){ qEl(id).classList.remove("q-cache"); }
+function qCacher(id){ qEl(id).classList.add("q-cache"); }
+function qErreur(id, texte){
+  var e = qEl(id);
+  if(texte){ e.textContent = texte; qMontrer(id); }
+  else { e.textContent = ""; qCacher(id); }
+}
+
+/* Curseur doré propre à cet écran (mêmes positions que celui des sphères) ;
+   il partage l'état de sphère du jeu, et resynchronise l'autre curseur. */
+var qPiste = qEl("q-curseur-piste"), qBouton = qEl("q-curseur-bouton");
+function qMajCurseur(){
+  var i = (etat.sphere >= 0 && etat.sphere <= 2) ? etat.sphere : 1;
+  qBouton.style.left = [8, 50, 92][i] + "%";
+  qEl("q-sphere-choisie").textContent = Q_SPHERES[i].nom;
+  qEl("q-sphere-desc").textContent = Q_SPHERES[i].desc;
+  qParcours.sphere = Q_SPHERES[i].nom;
+}
+function qSphereDepuisX(clientX){
+  var r = qPiste.getBoundingClientRect();
+  var f = (clientX - r.left) / r.width;
+  etat.sphere = f < 0.33 ? 0 : (f > 0.66 ? 2 : 1); sauver(); qMajCurseur(); majCurseur();
+}
+var qGlisse = false;
+qBouton.addEventListener("pointerdown", function(e){ qGlisse = true; qBouton.setPointerCapture(e.pointerId); qSphereDepuisX(e.clientX); });
+qBouton.addEventListener("pointermove", function(e){ if(qGlisse) qSphereDepuisX(e.clientX); });
+qBouton.addEventListener("pointerup", function(){ qGlisse = false; });
+qPiste.addEventListener("click", function(e){ if(e.target === qPiste) qSphereDepuisX(e.clientX); });
+qMajCurseur();
+
+/* Progression des trois étapes */
+qEl("q-btn-intention").addEventListener("click", function(){
+  var v = qEl("q-champ-intention").value.trim();
+  if(!v){ qErreur("q-err-intention", "Écris en une phrase pourquoi tu veux travailler sur cette croyance — même simplement."); return; }
+  qErreur("q-err-intention", "");
+  qParcours.intention = v;
+  qEl("q-etape-croyance").classList.remove("q-verrouillee");
+  qEl("q-etape-croyance").scrollIntoView({behavior:"smooth", block:"start"});
+});
+qEl("q-btn-croyance").addEventListener("click", function(){
+  var v = qEl("q-champ-croyance").value.trim();
+  if(!v){ qErreur("q-err-croyance", "Écris ta croyance après « Je crois que… » — une phrase suffit."); return; }
+  qErreur("q-err-croyance", "");
+  qParcours.croyance = v;
+  qEl("q-etape-question").classList.remove("q-verrouillee");
+  qLancer();
+  qEl("q-etape-question").scrollIntoView({behavior:"smooth", block:"start"});
+});
+qEl("q-btn-reponse1").addEventListener("click", function(){
+  var v = qEl("q-champ-reponse1").value.trim();
+  if(!v){ qErreur("q-err-reponse1", "Réponds avec tes mots — même deux ou trois lignes."); return; }
+  qErreur("q-err-reponse1", "");
+  qParcours.reponse1 = v;
+  qJournal.push("Toi : " + v);
+  qFin();
+});
+qEl("q-btn-envoyer").addEventListener("click", qEnvoyer);
+qEl("q-btn-journal").addEventListener("click", qTelechargerJournal);
+
+/* Dialogue avec le guide offert */
+function qAjouterMessage(qui, texte){
+  var div = document.createElement("div");
+  div.className = "q-message " + (qui === "moi" ? "moi" : "guide");
+  var entete = document.createElement("span");
+  entete.className = "q-qui";
+  entete.textContent = (qui === "moi") ? "Toi" : "Le guide";
+  div.appendChild(entete);
+  div.appendChild(document.createTextNode(texte));
+  qEl("q-fil").appendChild(div);
+  div.scrollIntoView({behavior:"smooth", block:"end"});
+  return div;
+}
+function qAppeler(messages, rappel){
+  fetch(Q_URL_GRATUIT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sphere: qParcours.sphere, intention: qParcours.intention, croyance: qParcours.croyance, messages: messages })
+  }).then(function(rep){
+    return rep.json().then(function(data){ return { ok: rep.ok, statut: rep.status, data: data }; }).catch(function(){ return { ok: rep.ok, statut: rep.status, data: null }; });
+  }).then(function(res){
+    if(!res.ok || !res.data || !res.data.reponse){
+      var msg = (res.data && res.data.erreur) ? res.data.erreur : "Le guide offert n'a pas pu répondre (erreur " + res.statut + ").";
+      rappel(new Error(msg), null);
+      return;
+    }
+    rappel(null, res.data);
+  }).catch(function(){
+    rappel(new Error("Impossible de joindre le relais du questionnement. Vérifie ta connexion internet."), null);
+  });
+}
+function qRepliSimple(){
+  qIA = false;
+  qCacher("q-zone-ia");
+  var info = qEl("q-info-simple");
+  info.textContent = "Le guide offert n'a pas pu être joint pour le moment (le petit relais du Jardin ne répond pas). Voici donc la première question dans sa forme simple : réponds-y avec tes mots, puis garde ton journal.";
+  qMontrer("q-info-simple");
+  qMontrer("q-zone-simple");
+}
+function qLancer(){
+  if(qLance) return;
+  qLance = true;
+  qMontrer("q-zone-ia");
+  var attente = qAjouterMessage("guide", "…");
+  attente.classList.add("q-attente");
+  qEnCours = true;
+  qEl("q-btn-envoyer").disabled = true;
+  qAppeler([], function(err, data){
+    attente.remove();
+    qEnCours = false;
+    qEl("q-btn-envoyer").disabled = false;
+    if(err){
+      qEl("q-fil").innerHTML = "";
+      qRepliSimple();
+      return;
+    }
+    qIA = true;
+    qHistorique = [{ role: "assistant", content: data.reponse }];
+    qAjouterMessage("guide", data.reponse);
+    qJournal.push("Le guide : " + data.reponse);
+    if(data.termine) qClore();
+  });
+}
+function qClore(){
+  qTermine = true;
+  qCacher("q-saisie");
+  setTimeout(qFin, 900);
+}
+function qFin(){
+  qMontrer("q-panneau-fin");
+  qEl("q-panneau-fin").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function qEnvoyer(){
+  if(qEnCours || qTermine) return;
+  var champ = qEl("q-champ-message");
+  var v = champ.value.trim();
+  if(!v) return;
+  qErreur("q-err-dialogue", "");
+  champ.value = "";
+  var bulle = qAjouterMessage("moi", v);
+  qJournal.push("Toi : " + v);
+  if(!qParcours.reponse1) qParcours.reponse1 = v;
+  qHistorique.push({ role: "user", content: v });
+  qEnCours = true;
+  qEl("q-btn-envoyer").disabled = true;
+  var attente = qAjouterMessage("guide", "…");
+  attente.classList.add("q-attente");
+  qAppeler(qHistorique.slice(), function(err, data){
+    attente.remove();
+    qEnCours = false;
+    qEl("q-btn-envoyer").disabled = false;
+    if(err){
+      bulle.remove();
+      qHistorique.pop();
+      qJournal.pop();
+      champ.value = v;
+      qErreur("q-err-dialogue", err.message + " Ta réponse n'a pas été envoyée — elle est revenue dans le champ, tu peux la renvoyer.");
+      return;
+    }
+    qHistorique.push({ role: "assistant", content: data.reponse });
+    qAjouterMessage("guide", data.reponse);
+    qJournal.push("Le guide : " + data.reponse);
+    if(data.termine) qClore();
+  });
+}
+function qTelechargerJournal(){
+  var lignes = [];
+  lignes.push("Le Jardin des Créateurs — Journal de questionnement");
+  lignes.push("Date : " + new Date().toLocaleString("fr-FR"));
+  lignes.push("");
+  lignes.push("Sphère choisie : " + (qParcours.sphere || "—"));
+  lignes.push("Pourquoi je veux travailler sur cette croyance : " + (qParcours.intention || "—"));
+  lignes.push("Je crois que " + (qParcours.croyance || "—"));
+  lignes.push("");
+  lignes.push("Première question — Qu'est-ce qui te fait dire qu'elle est vraie ?");
+  lignes = lignes.concat(qJournal);
+  lignes.push("");
+  lignes.push("Ce journal n'existe que sur ton appareil. Rien n'a été conservé ailleurs.");
+  var blob = new Blob([lignes.join("\n")], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "journal-questionnement.txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
 
 /* ---------- Démarrage ---------- */
 compter("arrivees");
