@@ -18,6 +18,37 @@ chercheurs, auteurs… Vous pouvez y exposer votre approche **en détail**, sous
 forme de scènes jouées par les personnages du voyage, et le visiteur qui le
 souhaite ressort du jeu vers votre activité réelle.
 
+### Deux façons de participer
+
+**1. Accompagnée** — vous apportez vos textes, vos images et vos idées ;
+la production (voix, montage, intégration) est faite avec l'équipe du Jardin,
+comme décrit plus bas.
+
+**2. Autonome, si vous avez des capacités techniques — ou un webmaster.**
+Vous pouvez préparer vous-même vos scènes, prêtes à brancher, et avancer seule
+sur votre partie. Le dépôt du jeu est public : vous pouvez lire le code,
+voir comment chaque scène est faite, et préparer la vôtre sur le même modèle.
+
+Pour une intégration directe, livrez un **paquet complet** :
+
+- le nom du nœud (un mot, en minuscules, sans espaces — ex. `nadia`) ;
+- les deux vidéos : `<noeud>-16x9.mp4` (960×540) et `<noeud>-9x16.mp4`
+  (540×960), H.264 + AAC, aussi légères que possible ;
+- les deux affiches : `poster-<noeud>-16x9.jpg` et `poster-<noeud>-9x16.jpg` ;
+- la durée de chaque vidéo (en secondes) et son poids (en octets) —
+  ce sont les deux valeurs à inscrire dans `assets/manifest.json` ;
+- le point d'accroche : à partir de quel écran on arrive chez vous
+  (une Zone, un vaisseau, le Portail des créateurs…) et vers où l'on repart ;
+- vos textes d'écran (titre de la scène, boutons, légendes) ;
+- votre lien de sortie, vers votre activité réelle.
+
+De notre côté, il ne reste alors qu'à brancher le nœud dans le graphe
+(le fichier `index.html`), vérifier la scène sur la page réellement servie,
+et publier. Si votre webmaster veut aller plus loin et proposer directement
+la modification du graphe, c'est possible aussi : la branche proposée est
+relue avant mise en ligne, et la validation des textes reste commune,
+comme pour tout le monde.
+
 ### L'exemple d'une psychologue
 
 Une psychologue peut, par exemple :
