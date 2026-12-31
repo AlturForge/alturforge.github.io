@@ -18,7 +18,7 @@ chercheurs, auteurs… Vous pouvez y exposer votre approche **en détail**, sous
 forme de scènes jouées par les personnages du voyage, et le visiteur qui le
 souhaite ressort du jeu vers votre activité réelle.
 
-### Deux façons de participer
+### Trois façons de participer
 
 **1. Accompagnée** — vous apportez vos textes, vos images et vos idées ;
 la production (voix, montage, intégration) est faite avec l'équipe du Jardin,
@@ -48,6 +48,17 @@ et publier. Si votre webmaster veut aller plus loin et proposer directement
 la modification du graphe, c'est possible aussi : la branche proposée est
 relue avant mise en ligne, et la validation des textes reste commune,
 comme pour tout le monde.
+
+**3. Accès direct au dépôt, pour les personnes de confiance.**
+Si vous travaillez régulièrement avec le Jardin, vous pouvez recevoir un
+accès au dépôt GitHub du jeu (une invitation de collaborateur, avec vos
+propres identifiants) et **ajouter vos scènes vous-même** : déposer les
+vidéos et les affiches dans `assets/`, mettre à jour `assets/manifest.json`,
+et brancher votre nœud dans le graphe de `index.html`, en suivant les
+conventions de nommage décrites plus bas. Chaque ajout est ensuite vérifié
+sur la page réellement servie, comme tout le reste du jeu. La validation
+des textes reste commune, et l'accord de la personne exposée reste requis
+pour ses images, sa voix et ses textes.
 
 ### L'exemple d'une psychologue
 
