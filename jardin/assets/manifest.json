@@ -273,8 +273,18 @@
    "file": "discours-gaia-9x16.mp4",
    "duration_seconds": 47.28,
    "size_bytes": 4856997
+  },
+  {
+   "file": "matrice-16x9.mp4",
+   "duration_seconds": 489.25,
+   "size_bytes": 24052751
+  },
+  {
+   "file": "matrice-9x16.mp4",
+   "duration_seconds": 489.25,
+   "size_bytes": 17647687
   }
  ],
- "video_count": 48,
- "total_video_size_bytes": 371091360
+ "video_count": 56,
+ "total_video_size_bytes": 412791798
 }
