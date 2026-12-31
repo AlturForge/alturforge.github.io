@@ -243,6 +243,36 @@
    "file": "epistemologie-9x16.mp4",
    "duration_seconds": 689.03,
    "size_bytes": 10102994
+  },
+  {
+   "file": "discours-arcature-16x9.mp4",
+   "duration_seconds": 16.1,
+   "size_bytes": 1420882
+  },
+  {
+   "file": "discours-arcature-9x16.mp4",
+   "duration_seconds": 16.1,
+   "size_bytes": 2922099
+  },
+  {
+   "file": "discours-akasha-16x9.mp4",
+   "duration_seconds": 37.66,
+   "size_bytes": 2132988
+  },
+  {
+   "file": "discours-akasha-9x16.mp4",
+   "duration_seconds": 37.66,
+   "size_bytes": 2160070
+  },
+  {
+   "file": "discours-gaia-16x9.mp4",
+   "duration_seconds": 47.28,
+   "size_bytes": 3728290
+  },
+  {
+   "file": "discours-gaia-9x16.mp4",
+   "duration_seconds": 47.28,
+   "size_bytes": 4856997
   }
  ],
  "video_count": 48,
