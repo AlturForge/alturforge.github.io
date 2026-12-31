@@ -181,15 +181,15 @@
     <h1 class="titre-ecran">La salle d'embarquement</h1>
     <p class="sous-titre">Trois portes, trois vaisseaux — touche une porte, ou choisis ci-dessous.</p>
     <div class="lecteur">
-      <img class="fond" src="assets/img/sas-reference-altur-v2.jpg" alt="La salle d'embarquement et ses trois portes : Radeau des Cimes, Dauphin d'Or, Arcatur">
+      <img class="fond" src="assets/img/sas-reference-altur-v2.jpg" alt="La salle d'embarquement et ses trois portes : Radeau des Cimes, Dauphin d'Or, Arcature">
       <button class="zone-cliquable" data-goto="embarquement" style="left:6.5%;top:28.5%;width:22.5%;height:52%" aria-label="Porte de gauche : le Radeau des Cimes"><span class="etiquette">Radeau des Cimes</span></button>
       <button class="zone-cliquable" data-goto="vagabond" style="left:38.5%;top:33.5%;width:24.5%;height:41.5%" aria-label="Porte du centre : le Dauphin d'Or"><span class="etiquette">Dauphin d'Or</span></button>
-      <button class="zone-cliquable" data-goto="albatur" style="left:73.5%;top:30%;width:19.5%;height:51%" aria-label="Porte de droite : l'Arcatur"><span class="etiquette">Arcatur</span></button>
+      <button class="zone-cliquable" data-goto="albatur" style="left:73.5%;top:30%;width:19.5%;height:51%" aria-label="Porte de droite : l'Arcature"><span class="etiquette">Arcature</span></button>
     </div>
     <div class="rang">
       <button data-goto="embarquement">🚀 Le Radeau des Cimes</button>
       <button data-goto="vagabond">🐬 Le Dauphin d'Or</button>
-      <button data-goto="albatur">🏴‍☠️ L'Arcatur</button>
+      <button data-goto="albatur">🏴‍☠️ L'Arcature</button>
     </div>
     <div class="plaques" role="navigation" aria-label="Autres portes de l'Aéroport">
       <button class="plaque" id="plaque-portail">✦ Portail des créateurs</button>
@@ -338,10 +338,10 @@
 
   <!-- ============ POSTE DE PILOTAGE : ARRIVÉE EN 3 IMAGES ============ -->
   <section class="ecran" id="ecran-poste-arrivee">
-    <h1 class="titre-ecran">Le poste de pilotage de l'Arcatur</h1>
+    <h1 class="titre-ecran">Le poste de pilotage de l'Arcature</h1>
     <p class="sous-titre" id="poste-arrivee-legende">Tu approches du poste de pilotage…</p>
     <div class="lecteur">
-      <img class="fond" id="poste-arrivee-img" src="assets/img/cockpit-large.jpg" alt="Le poste de pilotage de l'Arcatur">
+      <img class="fond" id="poste-arrivee-img" src="assets/img/cockpit-large.jpg" alt="Le poste de pilotage de l'Arcature">
     </div>
     <div class="rang"><button class="principal" id="btn-poste-avancer" type="button">Avancer</button></div>
     <div class="rang"><button data-goto="questionnement">❓ Poser ta question — le questionnement du Jardin</button></div>
@@ -484,7 +484,7 @@
   <div id="accueil-extras">
     <p class="lien-projet" style="text-align:center;margin:18px 0 6px"><button type="button" class="btn" data-goto="comprendre-choix">Comprendre le projet</button></p>
     <h2 class="zones-titre">Les différents visages de la croyance</h2>
-    <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Ces logos représentent les grands domaines de croyance que nous avons pu identifier. En prendre conscience vous aidera à devenir maître de votre destin. Vous retrouverez ces logos dans le poste de pilotage de l'Arcatur, pour approfondir leur signification.</p>
+    <p class="zones-sous-titre" style="font-size:1.05rem;line-height:1.55;font-style:normal">Ces logos représentent les grands domaines de croyance que nous avons pu identifier. En prendre conscience vous aidera à devenir maître de votre destin. Vous retrouverez ces logos dans le poste de pilotage de l'Arcature, pour approfondir leur signification.</p>
     <div class="zones-grille">
         <figure class="zone-accueil" data-goto="origine" role="button" tabindex="0" aria-label="Origine Zone — entrer directement">
           <img loading="lazy" src="assets/img/logo-accueil-origine.jpg" alt="L'emblème d'Origine Zone : un fœtus dans un triangle lumineux">
@@ -568,14 +568,17 @@ var VIDEOS = {
   "epistemologie":         {titre:"Épistémologie — le discours d'Altur", fin:"sas-choix"},
   "embarquement":          {titre:"Embarquement — le Radeau des Cimes", fin:"voyage"},
   "voyage":                {titre:"Le voyage des sphères", fin:"amarrage"},
-  "amarrage":              {titre:"Amarrage", fin:"spheres-choix"},
+  "amarrage":              {titre:"Amarrage", fin:"discours-gaia"},
+  "discours-gaia":         {titre:"Gaïa — le discours du Radeau des Cimes", fin:"spheres-choix"},
   "cheminement-akasha":    {titre:"Cheminement Akasha", fin:"retour-terre"},
   "cheminement-noosphere": {titre:"Cheminement Noosphère", fin:"retour-terre"},
   "gaia":                  {titre:"Gaïa — l'avertissement", fin:"fin-branche"},
   "vagabond":              {titre:"Le Vagabond des Nimbes — le Dauphin d'Or", fin:"alix-akasha"},
-  "alix-akasha":           {titre:"Alix Moonshine et Léane-Akasha", fin:"panneau-dauphin"},
-  "albatur":               {titre:"Le capitaine Albatros — l'Arcatur", fin:"albatur-leane"},
-  "albatur-leane":         {titre:"Albatros et Léane-Noosphère", fin:"poste-arrivee"},
+  "alix-akasha":           {titre:"Alix Moonshine et Léane-Akasha", fin:"discours-akasha"},
+  "discours-akasha":       {titre:"Akasha — le discours du Dauphin d'Or", fin:"panneau-dauphin"},
+  "albatur":               {titre:"Le capitaine Albatros — l'Arcature", fin:"albatur-leane"},
+  "albatur-leane":         {titre:"Albatros et Léane-Noosphère", fin:"discours-arcature"},
+  "discours-arcature":     {titre:"Le capitaine Albatros — le discours de l'Arcature", fin:"poste-arrivee"},
   "poste-presentation":    {titre:"Le poste de pilotage", fin:"poste-panneau"},
   "matrix-logo-jingle":    {titre:"Matrix Zone", chaine:"matrix"},
   "matrix":                {titre:"Matrix Zone", fin:"retours-zone"},
