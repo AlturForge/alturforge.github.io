@@ -1,47 +1,124 @@
-# Le Jardin des Créateurs — paquet de publication GitHub (préparé le 2026-12-23)
+# Le Jardin des Créateurs
 
-Version web autonome de la séquence jouable, prête à déposer dans le dépôt
-`AlturForge/alturforge.github.io` (future adresse : jeu.alturlab.org).
-**Rien n'a été poussé** : la publication attend le test d'Altur et sa validation.
+Un jeu en ligne pour regarder ses croyances en face — et en créer de nouvelles.
+Pas d'inscription, rien à télécharger, c'est gratuit.
 
-## Structure
+**Jouer : https://jeu.alturlab.org** (en ligne depuis le 23 décembre 2026)
+
+Le voyage : un Aéroport, trois vaisseaux, des Zones de croyances (Origine, Meme,
+Religion, IA, Matrix, Ta Création…), des capitaines et des guides. Chaque étape
+est une scène — un « nœud » du voyage.
+
+---
+
+## Exposer votre travail dans le Jardin — guide pour les créatrices et créateurs
+
+Le Jardin accueille le travail d'autres créateurs : artistes, thérapeutes,
+chercheurs, auteurs… Vous pouvez y exposer votre approche **en détail**, sous
+forme de scènes jouées par les personnages du voyage, et le visiteur qui le
+souhaite ressort du jeu vers votre activité réelle.
+
+### L'exemple d'une psychologue
+
+Une psychologue peut, par exemple :
+
+- raconter sa méthode dans un **dialogue** avec un personnage du Jardin
+  (sa pratique devient une scène du voyage, pas une page de publicité) ;
+- présenter ses **concepts** un par un, chacun dans une scène courte ;
+- disposer d'une **branche à son nom** — un « jardin de personne » rattaché
+  à une Zone ;
+- et, à la fin du parcours, le jeu fait sa « queue de poisson » : il renvoie
+  le visiteur **vers le réel** — un lien vers ses vraies consultations.
+  Le Jardin ne fait pas de thérapie : il donne à réfléchir, puis il rend
+  la main au réel.
+
+*Exemple en cours : Nadia Nibelungen, psychologue — une scène de dialogue avec
+Erwin Schrödinger à bord de l'Arcature : les moteurs à matière noire,
+l'entropie négative, puis, par glissement, son travail de psychologue sur les
+schémas conditionnés.*
+
+### Les formes possibles
+
+1. **Une scène de dialogue** — deux personnages, images ou film, voix.
+2. **Un discours** — un personnage-guide présente votre approche.
+3. **Un jardin de personne** — une petite branche à votre nom, avec vos
+   images et vos textes.
+4. **Une page d'exposé** — texte et images, accessible depuis le Portail
+   des créateurs (déjà dans le jeu).
+
+### Ce qu'il faut fournir
+
+- **Les textes d'abord.** Tout texte est écrit et validé ensemble *avant*
+  toute voix et toute production. Rien n'est publié sans votre accord
+  sur le texte final.
+- **Des images** qui vous représentent (JPG ou PNG, portrait ou paysage) —
+  ou on les crée avec vous.
+- **Des vidéos si vous en avez** (MP4, H.264). Sinon, elles sont produites
+  à partir de vos images.
+- **Votre voix, au choix** : vous filmer vous-même ; une voix synthétique
+  de catalogue ; ou une voix clonée à partir d'un échantillon — uniquement
+  avec votre accord explicite.
+- **Votre lien de sortie** : le site ou la page vers laquelle le jeu
+  renverra les visiteurs à la fin de votre parcours.
+
+Vos visages, votre voix, vos textes et vos images ne sont utilisés qu'avec
+votre autorisation, et vous gardez vos droits dessus.
+
+### Comment ça s'intègre, techniquement
+
+- Le jeu tient dans **un seul fichier `index.html`** qui contient le graphe
+  des nœuds : chaque scène est un nœud, relié aux autres par les choix
+  du visiteur.
+- Chaque scène vidéo existe en deux orientations, nommées par le nœud :
+  `assets/video/<noeud>-16x9.mp4` (960×540) et `assets/video/<noeud>-9x16.mp4`
+  (540×960), en H.264 + AAC. Son affiche — l'image affichée avant lecture —
+  va dans `assets/img/poster-<noeud>-16x9.jpg` et `poster-<noeud>-9x16.jpg`.
+- `assets/manifest.json` déclare la durée et le poids de chaque vidéo.
+- Le chargement est **progressif** (`preload="metadata"`) : le visiteur ne
+  télécharge que la scène qu'il regarde. Beaucoup de visiteurs sont sur
+  téléphone mobile : gardez les fichiers légers.
+- **Aucun compte visiteur, aucune donnée stockée** : la progression du
+  visiteur reste dans son navigateur, rien ne part sur un serveur.
+
+### Le parcours, en pratique
+
+1. Vous proposez votre idée et vos matériaux.
+2. On écrit et on valide les textes ensemble.
+3. Production : images, voix, montage.
+4. Vous relisez votre scène en ligne, sur la page réelle.
+5. Ouverture publique — seulement après votre accord.
+
+---
+
+## Structure technique du jeu
 
 ```
 index.html                  La séquence jouable (un seul fichier : lecteur, graphe des nœuds, progression locale)
-portail/index.html          Le Portail des créateurs (page validée par Altur ; son lien « retour » pointe vers ../index.html)
+portail/index.html          Le Portail des créateurs (son lien « retour » pointe vers ../index.html)
 assets/video/<noeud>-16x9.mp4 et -9x16.mp4
-                            Les scènes en versions web (960×540 / 540×960, H.264, AAC mono)
+                            Les scènes en versions web (960×540 / 540×960, H.264, AAC)
 assets/img/poster-*.jpg     L'affiche de chaque vidéo (affichée avant lecture)
-assets/img/sas-reference-altur-v2.jpg   La salle d'embarquement (portes cliquables)
-assets/img/poste-panneau.jpg           Le tableau de bord v4 (pyramide avec Origine Zone)
-assets/img/cockpit-large.jpg, siege-assise-16x9.jpg, siege-assise-9x16.jpg   Arrivée au poste en 3 images
-assets/img/parfum-guitare-bulles.jpg    L'apparition du Parfum
+assets/img/logo-*.jpg       Les logos des Zones, affichés en grand à l'arrivée dans chaque Zone
 assets/manifest.json        Durées et poids de chaque vidéo
 ```
 
-Chargement progressif : les vidéos sont en fichiers séparés avec `preload="metadata"` —
-le visiteur ne télécharge que la scène qu'il regarde. Aucun gros export monolithique.
+### Le voyage (graphe)
 
-## Le voyage (graphe)
+Accueil (ancienne introduction) → Aéroport (salle d'embarquement : 3 portes
+cliquables — Radeau des Cimes / Dauphin d'Or / Arcature du capitaine
+Albatros ; plaques Portail des créateurs, The Work (lien externe
+thework.com), Épistémologie) → branches Radeau (sphères, curseur doré
+Noosphère–Gaïa–Akasha), Dauphin (panneau de navigation, six Zones + curseur
+trois positions), Arcature (poste de pilotage et ses Zones : Matrix, IA,
+Meme, Origine, Religion, Ta Création). Chaque Zone s'ouvre par son logo
+en grand. Retour à la salle possible en fin de chaque branche.
 
-Accueil (ancienne introduction) → Aéroport (salle d'embarquement : 3 portes cliquables
-Radeau des Cimes / Dauphin d'Or / Arcatur ; plaques Portail des créateurs, The Work
-(lien externe thework.com), Épistémologie) → branches Radeau (sphères, curseur doré
-Noosphère–Gaïa–Akasha), Dauphin (Vagabond version courte, Alix × Léane-Akasha,
-panneau de navigation sur l'image validée par Altur — six Zones + curseur trois
-positions), Arcatur (Albatur costume, dialogue avec Léane-Noosphère, poste de
-pilotage et ses six Zones : Matrix, IA, Meme + bibliographie, Origine + liens,
-Religion, Ta Création + Portail).
-Chaque Zone s'ouvre par son logo EN GRAND (écran d'arrivée à l'emblème ; pour Matrix,
-son mini-clip logo + jingle) — décision d'Altur du 2026-12-23 : les logos sont une
-pièce centrale du jeu. Le panneau du Dauphin recevra la version renforcée des boutons
-(en production) aux mêmes emplacements.
-Retour à la salle possible en fin de chaque branche. Cathédrale de Brume non intégrée.
+À chaque arrivée de vaisseau, le visiteur peut aussi poser **une question**
+gratuite au guide de bord (une seule, sans compte ni paiement).
 
-## Publication (à faire après validation d'Altur)
+## Publication
 
-1. Déposer le contenu de ce dossier à la racine du dépôt `alturforge.github.io`
-   (ou dans un sous-dossier dédié, p. ex. `jardin/`, si la racine doit rester libre).
-2. Vérifier la page publiée sur téléphone et ordinateur.
-3. Repointage DNS : faire pointer `jeu.alturlab.org` vers la page publiée
-   (simple note — aucune action DNS n'est faite ici).
+- Page publiée : https://jeu.alturlab.org — dépôt
+  `AlturForge/alturforge.github.io`, dossier `jardin/`.
+- Toute modification est déposée dans ce dépôt, puis vérifiée sur la page
+  réellement servie (liens, parcours depuis l'accueil, poids des fichiers).
