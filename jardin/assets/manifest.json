@@ -283,8 +283,18 @@
    "file": "matrice-9x16.mp4",
    "duration_seconds": 489.25,
    "size_bytes": 17647687
+  },
+  {
+   "file": "dialogue-dauphin-16x9.mp4",
+   "duration_seconds": 254.89,
+   "size_bytes": 11158159
+  },
+  {
+   "file": "dialogue-dauphin-9x16.mp4",
+   "duration_seconds": 254.89,
+   "size_bytes": 8266938
   }
  ],
- "video_count": 56,
- "total_video_size_bytes": 412791798
+ "video_count": 58,
+ "total_video_size_bytes": 432216895
 }
