@@ -77,11 +77,21 @@
   .titre-chinois{font-size:1.05rem;line-height:1.5;color:var(--doux);}
   .auteur-jeu{font-size:.98rem;line-height:1.55;margin:.65em 0 .45em;color:var(--doux);}
   .auteur-jeu a{font-weight:bold;font-size:1.05rem;}
+  .language-switch{display:flex;justify-content:center;gap:12px;margin:0 0 16px;font-family:Georgia,serif;font-size:1.04rem;}
+  .language-switch a{display:inline-block;border:1px solid var(--ligne);border-radius:8px;padding:7px 17px;text-decoration:none;background:var(--carte);color:var(--accent);font-weight:bold;}
+  .language-switch a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent);}
+  .editorial-note{background:#f7efdd;padding:12px 16px;border:1px solid var(--ligne);border-left:4px solid var(--or);border-radius:8px;line-height:1.6;margin:14px 0 20px;}
+  .editorial-note p{font-size:1.05rem;margin:.5em 0;}
+  .editorial-note h2{font-size:1.22rem;margin:.2em 0 .45em;}
+  .book-ref{margin-top:.45em;font-size:.95rem;}
 </style>
+<link rel="alternate" hreflang="fr" href="https://alturforge.github.io/mariage-ia/">
+<link rel="alternate" hreflang="en" href="https://alturforge.github.io/mariage-ia/en/">
 </head>
 <body>
 <div class="page">
 
+<nav class="language-switch" aria-label="Langue"><a href="./" hreflang="fr" aria-current="page">Français</a><a href="en/" hreflang="en" lang="en">English</a></nav>
 <header>
   <div style="font-size:1rem;color:var(--doux)">Récit en français · Messages originaux en chinois · Pinyin</div>
   <h1 class="fr">Le mariage des machines</h1>
